@@ -2,7 +2,7 @@
 # 9NQHK5B206P7; the Store signs it; in the Store copy the app's own updater is off, see
 # process.windowsStore in cross/electron/main.cjs). Run it by hand, or change store/winstore/BUILD.
 #
-# Outputs: the "winstore" artifact, and the same files (package + the Store screenshots from
+# Outputs: the "winstore" artifact, and the same files (package in 95 MB parts + the Store screenshots from
 # store/winstore/screenshots, made by tools/winstore_screens.py) on the "winstore-<version>" branch of
 # this repo, where Partner Center in the browser can fetch them. Delete that branch once the
 # submission is in.
@@ -94,8 +94,9 @@ jobs:
         run: |
           V=$(tr -d '[:space:]' < VERSION)
           mkdir -p out/package
-          cp in/*.appx "out/package/MK-PDF-$V.appx"
-          sha256sum "out/package/MK-PDF-$V.appx" | cut -d' ' -f1 > "out/package/MK-PDF-$V.appx.sha256"
+          # GitHub refuses files over 100 MB: the package goes up in 95 MB parts, joined in order.
+          split -b 95m -d in/*.appx "out/package/MK-PDF-$V.appx.part"
+          sha256sum in/*.appx | cut -d' ' -f1 > "out/package/MK-PDF-$V.appx.sha256"
           cp -r store/winstore/screenshots out/screenshots
           ls -lR out
           cd out
