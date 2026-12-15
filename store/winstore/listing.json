@@ -1,0 +1,92 @@
+{
+ "common": {
+  "storeId": "9NQHK5B206P7",
+  "identity": "MKOUSSA.MKPDF",
+  "category": "Productivity",
+  "usesPersonalInfo": false,
+  "privacyUrl": "https://github.com/Mkuz1/MK-PDF/blob/main/PRIVACY.md",
+  "website": "https://mkpdf.pages.dev",
+  "copyright": "© 2026 MK Apps",
+  "developedBy": "MK Apps"
+ },
+ "locales": {
+  "en-us": {
+   "title": "MK PDF",
+   "shortDescription": "Edit the real text of any PDF, sign, scan to editable text and convert to Word, Excel and more. All offline, no account, no ads.",
+   "description": "MK PDF is a complete PDF editor that works entirely on your PC. No accounts, no ads, no tracking: your documents never leave your computer.\n\nEDIT THE REAL TEXT\nClick a paragraph and retype it. MK PDF keeps the document's own font, size and colour, rewraps the text, and lets you change alignment, spacing, lists and more. Move, resize, replace or delete images. Find and replace across the whole document.\n\nSCANS BECOME EDITABLE\nRecognize text in scanned pages in English and Arabic, straighten and clean crooked scans, review uncertain words, then edit the scan like any other PDF.\n\nCONVERT\nExport to Word, Excel, PowerPoint, web page, Markdown and more, keeping layout, tables and images, or as flowing text that is easy to edit. Export just part of a page. Turn images into PDFs.\n\nFILL, SIGN AND COMMENT\nFill forms, draw or type your signature, add notes, highlights, shapes and stamps.\n\nORGANIZE AND PROTECT\nReorder, rotate, split, combine and extract pages. Add passwords, redact for good, compress, repair damaged files, and compare two versions.\n\nPRIVATE BY DESIGN\nEverything happens on your PC, even text recognition. Nothing is uploaded.",
+   "features": [
+    "Edit the real text and images of any PDF",
+    "Keeps the document's own fonts and layout",
+    "Text recognition for scans (English and Arabic)",
+    "Convert PDF to Word, Excel, PowerPoint and more",
+    "Fill forms and sign",
+    "Highlights, notes, shapes and stamps",
+    "Reorder, rotate, split and combine pages",
+    "Passwords, redaction and compression",
+    "Compare two PDFs and repair damaged files",
+    "Works offline: no account, ads or tracking"
+   ],
+   "keywords": [
+    "pdf editor",
+    "edit pdf",
+    "sign pdf",
+    "pdf to word",
+    "ocr",
+    "merge pdf",
+    "compress pdf"
+   ]
+  },
+  "ar-sa": {
+   "title": "MK PDF",
+   "shortDescription": "حرّر النص الأصلي لأي PDF، ووقّع، وحوّل المستندات الممسوحة إلى نص قابل للتحرير، وصدّر إلى Word وExcel. دون إنترنت ولا حساب ولا إعلانات.",
+   "description": "MK PDF محرّر PDF متكامل يعمل بالكامل على حاسوبك. بلا حسابات ولا إعلانات ولا تتبّع: مستنداتك لا تغادر جهازك أبدًا.\n\nحرّر النص الأصلي\nانقر فقرة وأعد كتابتها. يحافظ MK PDF على خط المستند وحجمه ولونه، ويعيد ترتيب الأسطر، ويتيح لك تغيير المحاذاة والتباعد والقوائم وغيرها. انقل الصور أو غيّر حجمها أو استبدلها أو احذفها. ابحث واستبدل في المستند كله.\n\nالمستندات الممسوحة تصبح قابلة للتحرير\nتعرّف على النص في الصفحات الممسوحة بالعربية والإنجليزية، وقوّم الصفحات المائلة ونظّفها، وراجع الكلمات غير المؤكدة، ثم حرّرها كأي PDF آخر.\n\nالتحويل\nصدّر إلى Word وExcel وPowerPoint وصفحة ويب وMarkdown وغيرها مع الحفاظ على التنسيق والجداول والصور، أو كنص متدفق سهل التحرير. صدّر جزءًا من صفحة فقط. وحوّل الصور إلى PDF.\n\nاملأ ووقّع وعلّق\nاملأ النماذج، وارسم توقيعك أو اكتبه، وأضف الملاحظات والتظليل والأشكال والأختام.\n\nنظّم واحمِ\nرتّب الصفحات ودوّرها وقسّمها وادمجها واستخرجها. أضف كلمة مرور، واحجب المعلومات نهائيًا، واضغط الملفات، وأصلح التالف منها، وقارن بين نسختين.\n\nالخصوصية أولًا\nكل شيء يتم على حاسوبك، حتى التعرّف على النص. لا يُرفع أي شيء.",
+   "features": [
+    "حرّر النص والصور الأصلية في أي PDF",
+    "يحافظ على خطوط المستند وتنسيقه",
+    "التعرّف على النص في المستندات الممسوحة (عربي وإنجليزي)",
+    "تحويل PDF إلى Word وExcel وPowerPoint وغيرها",
+    "املأ النماذج ووقّع",
+    "تظليل وملاحظات وأشكال وأختام",
+    "رتّب الصفحات ودوّرها وقسّمها وادمجها",
+    "كلمات مرور وحجب وضغط",
+    "قارن بين ملفين وأصلح الملفات التالفة",
+    "يعمل دون إنترنت: بلا حساب ولا إعلانات ولا تتبّع"
+   ],
+   "keywords": [
+    "محرر PDF",
+    "تعديل PDF",
+    "توقيع PDF",
+    "PDF إلى Word",
+    "OCR",
+    "دمج PDF",
+    "pdf editor"
+   ]
+  },
+  "fr-fr": {
+   "title": "MK PDF",
+   "shortDescription": "Modifiez le vrai texte de vos PDF, signez, rendez vos scans modifiables et convertissez vers Word, Excel et plus. Hors ligne, sans compte ni pub.",
+   "description": "MK PDF est un éditeur PDF complet qui fonctionne entièrement sur votre PC. Sans compte, sans publicité, sans pistage : vos documents ne quittent jamais votre ordinateur.\n\nMODIFIEZ LE VRAI TEXTE\nCliquez sur un paragraphe et réécrivez-le. MK PDF garde la police, la taille et la couleur du document, remet le texte en forme et vous laisse changer l'alignement, l'espacement, les listes et plus encore. Déplacez, redimensionnez, remplacez ou supprimez les images. Rechercher et remplacer dans tout le document.\n\nVOS SCANS DEVIENNENT MODIFIABLES\nReconnaissance de texte dans les pages scannées en anglais et en arabe, redressement et nettoyage des scans, vérification des mots incertains, puis modification comme n'importe quel PDF.\n\nCONVERTISSEZ\nExportez vers Word, Excel, PowerPoint, page web, Markdown et plus, en gardant la mise en page, les tableaux et les images, ou en texte continu facile à modifier. Exportez une partie de page. Transformez des images en PDF.\n\nREMPLISSEZ, SIGNEZ, COMMENTEZ\nRemplissez les formulaires, dessinez ou tapez votre signature, ajoutez notes, surlignages, formes et tampons.\n\nORGANISEZ ET PROTÉGEZ\nRéordonnez, pivotez, scindez, fusionnez et extrayez des pages. Ajoutez un mot de passe, caviardez définitivement, compressez, réparez les fichiers abîmés et comparez deux versions.\n\nLA CONFIDENTIALITÉ D'ABORD\nTout se fait sur votre PC, même la reconnaissance de texte. Rien n'est envoyé.",
+   "features": [
+    "Modifiez le vrai texte et les images de vos PDF",
+    "Garde les polices et la mise en page du document",
+    "Reconnaissance de texte des scans (anglais et arabe)",
+    "Conversion PDF vers Word, Excel, PowerPoint et plus",
+    "Remplissez les formulaires et signez",
+    "Surlignages, notes, formes et tampons",
+    "Réordonner, pivoter, scinder et fusionner",
+    "Mots de passe, caviardage et compression",
+    "Comparez deux PDF et réparez les fichiers abîmés",
+    "Hors ligne : sans compte, pub ni pistage"
+   ],
+   "keywords": [
+    "éditeur pdf",
+    "modifier pdf",
+    "signer pdf",
+    "pdf en word",
+    "ocr",
+    "fusionner pdf",
+    "compresser pdf"
+   ]
+  }
+ }
+}
