@@ -1,0 +1,63 @@
+# Mac App Store screenshots: builds the Mac App Store variant and captures real windows of it with the sample PDF,
+# one per screen (ScreenshotMode.swift). The PNGs come back as the "mac-shots" artifact; they are framed and
+# captioned by tools/store_screens.py from store/appstore/raw/mac/.
+name: Mac screenshots
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: [.github/workflows/mac-shots.yml, Sources/MKPDF/App/ScreenshotMode.swift]
+
+permissions:
+  contents: read
+
+jobs:
+  shots:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: cross/package-lock.json
+      - name: Newest release Xcode
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_*.app 2>/dev/null | grep -viE 'beta|rc' | sort -V | tail -1)
+          [ -n "$XCODE" ] || XCODE=/Applications/Xcode.app
+          sudo xcode-select -s "$XCODE/Contents/Developer"; xcodebuild -version
+      - name: Build the Mac App Store variant
+        run: MAS=1 ./build_app.sh
+      - name: Capture
+        run: |
+          set -x
+          mkdir -p shots
+          system_profiler SPDisplaysDataType | grep -i resolution || true
+          cat > /tmp/winid.swift <<'SWIFT'
+          import CoreGraphics
+          let list = (CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as? [[String: Any]]) ?? []
+          let mine = list.filter { ["MK PDF", "MKPDF"].contains($0[kCGWindowOwnerName as String] as? String ?? "") && ($0[kCGWindowLayer as String] as? Int) == 0 }
+          let best = mine.max { (($0[kCGWindowBounds as String] as? [String: Double])?["Width"] ?? 0) < (($1[kCGWindowBounds as String] as? [String: Double])?["Width"] ?? 0) }
+          if let n = best?[kCGWindowNumber as String] { print(n) }
+          SWIFT
+          PDF="$PWD/store/winstore/raw/Green-Valley-Proposal.pdf"
+          for s in doc edit sign organize export ocr protect; do
+            open -n -a "$PWD/build-appstore/MK PDF.app" --env MKPDF_SHOT=$s "$PDF"
+            sleep 14
+            ID=$(swift /tmp/winid.swift || true)
+            screencapture -x "shots/screen-$s.png" || true
+            if [ -n "$ID" ]; then screencapture -x -o -l "$ID" "shots/$s.png"; else echo "::warning::no window for $s"; fi
+            pkill -x MKPDF || true
+            sleep 3
+          done
+          ls -la shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mac-shots
+          path: shots/
+          retention-days: 3

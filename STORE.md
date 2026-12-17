@@ -15,8 +15,8 @@ One code base makes both. What differs is listed per store below, with the comma
 | Bundle / application ID | `com.mkoussa.mkpdf` (decide before the first upload: it can never change afterwards) |
 | Category | Productivity |
 | Price | your choice; the app has no purchases, ads or accounts |
-| Privacy policy URL | `https://github.com/mohamdbeam-star/MK-PDF/blob/main/PRIVACY.md` |
-| Support URL | `https://github.com/mohamdbeam-star/MK-PDF/issues` |
+| Privacy policy URL | `https://mkpdf.pages.dev/privacy.html` |
+| Support URL | `https://mkpdf.pages.dev/support.html` |
 | Age rating | lowest (4+ / Everyone / PEGI 3): no user content shared, no web browsing, no purchases |
 | Data collected | none |
 | Licences | shown in the app: About MK PDF › Open-source licences (Mac: MK PDF menu › Acknowledgements) |

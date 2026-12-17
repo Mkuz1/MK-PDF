@@ -27,7 +27,8 @@ ENTITLEMENTS=MKPDF.entitlements
 OUT=.
 if [[ $MAS == 1 ]]; then
   ARCH_FLAGS+=(-Xswiftc -DAPPSTORE --scratch-path .build-appstore)
-  ENTITLEMENTS=MKPDF-AppStore.entitlements
+  # ENTITLEMENTS_FILE lets the store pipeline add the team and application identifiers its profile needs.
+  ENTITLEMENTS=${ENTITLEMENTS_FILE:-MKPDF-AppStore.entitlements}
   OUT=build-appstore
   mkdir -p "$OUT"
 fi

@@ -48,6 +48,7 @@ struct DocumentWindow: View {
         .onAppear {
             editor.undoManager = undoManager
             editor.fileURL = fileURL
+            ScreenshotMode.apply(to: editor)
         }
         .onChange(of: fileURL) { _, url in editor.fileURL = url }
         .onChange(of: undoManager) { _, manager in editor.undoManager = manager }

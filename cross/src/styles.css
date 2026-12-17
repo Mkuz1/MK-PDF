@@ -15,6 +15,7 @@
   --accent-2: #7b3fe4;
   --glass: rgba(255, 255, 255, 0.58);
   --glass-strong: rgba(255, 255, 255, 0.78);
+  --sheet: rgba(253, 249, 252, 0.95);
   --glass-border: rgba(255, 255, 255, 0.75);
   --glass-edge: rgba(0, 0, 0, 0.08);
   --shadow: 0 10px 30px rgba(40, 20, 60, 0.12), 0 1px 3px rgba(0, 0, 0, 0.08);
@@ -27,7 +28,7 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --text: #f2f1f6; --muted: #a3a1b0; --glass: rgba(34, 32, 42, 0.55); --glass-strong: rgba(40, 38, 50, 0.82);
+    --text: #f2f1f6; --muted: #a3a1b0; --glass: rgba(34, 32, 42, 0.55); --glass-strong: rgba(40, 38, 50, 0.82); --sheet: rgba(34, 32, 42, 0.95);
     --glass-border: rgba(255, 255, 255, 0.14); --glass-edge: rgba(0, 0, 0, 0.4); --stage: #17161c;
     --shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.3);
   }
@@ -286,7 +287,9 @@ html[data-platform='ios'] .app { padding-left: env(safe-area-inset-left); paddin
 .toolbar, .toolbar .group { white-space: nowrap; flex-shrink: 0; }
 .panel-grabber { display: none; border: 0; background: none; padding: 8px 0 2px; }
 .panel-grabber span { display: block; width: 40px; height: 5px; border-radius: 3px; margin: 0 auto; background: rgba(120, 115, 140, 0.45); }
-@media (max-width: 860px) { .panel-grabber { display: block; } .panel { top: 30%; } }
+/* The bottom sheet sits over the page; a stronger fill keeps its text readable where the live blur can't reach
+   the page canvases behind it. */
+@media (max-width: 860px) { .panel-grabber { display: block; } .panel { top: 30%; background: var(--sheet); } }
 .fab { display: none; position: absolute; right: 14px; bottom: 14px; z-index: 45; border-radius: 999px; padding: 12px 18px; }
 @media (max-width: 860px) {
   .fab { display: inline-flex; }

@@ -104,7 +104,7 @@
     "publish": [
       {
         "provider": "github",
-        "owner": "mohamdbeam-star",
+        "owner": "Mkuz1",
         "repo": "MK-PDF",
         "releaseType": "release"
       }
@@ -127,7 +127,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/mohamdbeam-star/MK-PDF.git"
+    "url": "https://github.com/Mkuz1/MK-PDF.git"
   },
   "dependencies": {
     "@capacitor/ios": "^8.6.0"

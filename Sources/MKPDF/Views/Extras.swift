@@ -177,7 +177,7 @@ enum OverlayCompare {
 
 /// The open-source software and fonts MK PDF includes, with their licences (the app bundle carries the text).
 struct Acknowledgements: View {
-    static let privacyPolicy = URL(string: "https://github.com/mohamdbeam-star/MK-PDF/blob/main/PRIVACY.md")!
+    static let privacyPolicy = URL(string: "https://mkpdf.pages.dev/privacy.html")!
     private let text: String = Bundle.main.url(forResource: "licenses", withExtension: "txt")
         .flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? "The licence texts are missing from this copy of MK PDF."
 
