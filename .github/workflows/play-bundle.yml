@@ -1,0 +1,64 @@
+# Google Play bundle on its own (no release): the "play" flavour, signed with the upload key in the repository
+# secrets, version code 1000 + commit count (the same rule as release.yml, so codes only go up).
+# Runs by hand, or when store/play/BUILD changes. The bundle is the "play-bundle" artifact.
+name: Play bundle
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, 'claude/**']
+    paths: [store/play/BUILD]
+
+permissions:
+  contents: read
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: cross/package-lock.json
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
+      - name: Build web app and copy it into the Android project
+        working-directory: cross
+        run: npm ci --no-audit --no-fund && npm run build && npx cap sync android
+      - name: Signing key
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+        run: |
+          [ -n "$KS_B64" ] || { echo "::error::ANDROID_KEYSTORE_B64 is not set"; exit 1; }
+          echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/release.p12"
+      - name: Build the Play bundle
+        working-directory: cross/android
+        env:
+          KEYSTORE_FILE: ${{ runner.temp }}/release.p12
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          export APP_VERSION_CODE=$((1000 + $(git rev-list --count HEAD)))
+          ./gradlew bundlePlayRelease --no-daemon --warning-mode=summary
+          V=$(tr -d '[:space:]' < ../../VERSION)
+          mkdir -p ../dist-play
+          cp app/build/outputs/bundle/playRelease/app-play-release.aab "../dist-play/MK-PDF-$V-$APP_VERSION_CODE.aab"
+          echo "::notice title=Play bundle::MK PDF $V, version code $APP_VERSION_CODE"
+      - run: rm -f "$RUNNER_TEMP/release.p12"
+        if: always()
+      - uses: actions/upload-artifact@v4
+        with:
+          name: play-bundle
+          path: cross/dist-play/*.aab
+          retention-days: 7
