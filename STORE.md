@@ -169,14 +169,9 @@ npx electron-builder --win appx --x64 --publish never \
 
 **Not verified:** the MSIX build needs Windows and your Partner Center identity; it has not been built or run.
 
-## One decision for you: encryption (Apple export compliance)
+## Encryption (Apple export compliance)
 
-App Store Connect asks whether the app uses encryption. MK PDF can password-protect PDFs with AES-256 and open protected ones.
-
-- **Mac:** protection uses Apple's own PDF code. That is exempt; `ITSAppUsesNonExemptEncryption` is `false`.
-- **iPhone / iPad:** protection is done by a library inside the app (qpdf), not by iOS. The iPhone project currently also says `false`. The accurate answer in App Store Connect is more likely "standard encryption algorithms instead of, or in addition to, Apple's". That answer needs no documents for most countries, but selling in France requires a declaration, and US law may expect a yearly self-classification report.
-
-This is a legal answer only the account holder can give. If you would rather avoid the question, password protection on iPhone can be switched to Apple's own PDF code.
+MK PDF can password-protect PDFs with AES-256 and open protected ones. On every Apple platform this is done by Apple's own PDFKit (Mac: `PDFFileDocument.swift`; iPhone/iPad since 2026-12-17: `PdfSecurityPlugin` in `cross/ios/App/App/NativePlugins.swift`), so `ITSAppUsesNonExemptEncryption` is `false` and App Store Connect asks nothing. Android and Windows still use qpdf (WebAssembly).
 
 ## Before every store submission
 
