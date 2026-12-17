@@ -1,6 +1,6 @@
 # MK PDF: project status
 
-_Source of truth for this app's claude.ai chat. As of 2026-12-15._
+_Source of truth for this app's claude.ai chat. As of 2026-12-17._
 
 View, edit (real text and images, including scans), sign, organize and convert PDFs.
 
@@ -13,11 +13,12 @@ View, edit (real text and images, including scans), sign, organize and convert P
 | Downloads | GitHub releases in this repo (`v1.3.17`), built by `release.yml` on a `v*` tag |
 | Website | **https://mkpdf.pages.dev** (`docs/`, auto-deploys via `pages.yml` to Pages project `mkpdf`) |
 | App Store / Play | Not live (store edition files exist: `STORE.md`, `MKPDF-AppStore.entitlements`) |
-| Microsoft Store | **In certification** (submitted 2026-12-15, 1.3.17 x64 appx, free, Productivity, rated 3+): name "MK PDF" reserved, Store ID 9NQHK5B206P7, identity `MKOUSSA.MKPDF`, publisher MKOUSSA. The direct Windows installer and portable exe stay |
+| Microsoft Store | **Live since 2026-12-17**: https://apps.microsoft.com/detail/9NQHK5B206P7 (store page verified; submitted 2026-12-15, 1.3.17 x64 appx, free, Productivity, rated 3+): name "MK PDF" reserved, Store ID 9NQHK5B206P7, identity `MKOUSSA.MKPDF`, publisher MKOUSSA. The direct Windows installer and portable exe stay |
 | In-app updates | Every copy checks GitHub Releases at launch, hourly and on focus |
 
 ## Recent changes
 
+- 2026-12-17: **Live on the Microsoft Store** (Microsoft's "processed" email; store page checked): https://apps.microsoft.com/detail/9NQHK5B206P7. mkpdf.pages.dev Windows card gets a Microsoft Store button before Installer and Portable (direct downloads kept), FAQ mentions the Store; koussa.net Windows row gets a Microsoft Store button (MK-APPS PR).
 - 2026-12-15: **Microsoft Store**: `windows-store.yml` builds the MSIX (`npm run dist:store`, appx settings in `cross/package.json`, tiles from `tools/winstore_assets.py`; the app's own updater is off in the Store copy via `process.windowsStore`) and puts it with the Store screenshots on branch `winstore-<version>` of this repo for upload (delete after). Submission 1 (1.3.17) sent for certification 2026-12-15 from Partner Center; it publishes automatically once certified (https://apps.microsoft.com/detail/9NQHK5B206P7). Captioned 2880x1800 screenshots (EN/AR/FR captions, English UI) from the real app UI: raw captures + sample PDF + capture script in `store/winstore/raw/`, framed by `tools/winstore_screens.py` into `store/winstore/screenshots/`. Listing text `store/winstore/listing.json`. `tools/msstore_submit.py` + the workflow's `submit` input send later versions through the Store API (secrets MSSTORE_TENANT_ID / MSSTORE_CLIENT_ID / MSSTORE_CLIENT_SECRET added 2026-12-15).
 - 2026-12-13: New workflow `keep-latest-build.yml`: after each build it deletes older copies of the build files (GitHub Actions artifacts) and keeps only the newest of each, so the account's artifact storage quota doesn't fill up again (it was full on 2026-12-13 and blocked uploads; 803 old artifacts, about 22 GB, were deleted across all repos). Also runs weekly and by hand. GitHub releases are not affected.
 - 2026-12-07: **Follow MK Apps** row on the website: icon buttons for the official MK Apps Instagram, Facebook, Threads and TikTok (the accounts connected in MK Publish), under the "More free apps by MK" box; the same links added as `sameAs` on the MK Apps organization in the JSON-LD.
@@ -26,7 +27,7 @@ View, edit (real text and images, including scans), sign, organize and convert P
 
 ## Open items
 
-- Microsoft Store: once live, add the Microsoft Store badge on mkpdf.pages.dev and koussa.net (keep the direct Windows download).
+- Merge the Microsoft Store link PRs (MK-PDF, MK-APPS), then check mkpdf.pages.dev and koussa.net.
 - `ci.yml` (runs on every push to main) had one existing failing app test on 2026-11-26, unrelated to the site.
 - README install links point at `mohamdbeam-star/MK-PDF`; switch to `Mkuz1/MK-PDF`.
 
