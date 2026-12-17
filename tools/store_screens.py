@@ -9,7 +9,7 @@ Mac screens: store/appstore/raw/mac/*.png, captured from the native Mac App Stor
 Writes:
   store/appstore/screenshots/iphone/NN-*.png   1320 x 2868  (App Store 6.9" iPhone)
   store/appstore/screenshots/ipad/NN-*.png     2064 x 2752  (App Store 13" iPad, portrait)
-  store/appstore/screenshots/mac/NN-*.png      2880 x 1800  (Mac App Store), when raw Mac screens exist
+  store/appstore/screenshots/mac/NN-*.png      2560 x 1600  (Mac App Store), when raw Mac screens exist
   store/play/screenshots/phone/NN-*.png        1290 x 2580  (Google Play phone, 2:1)
   store/play/screenshots/tablet/NN-*.png       1600 x 2560  (Google Play tablet, portrait)
   store/play/feature-graphic.png               1024 x 500
@@ -151,7 +151,7 @@ def main():
     portrait(1320, 2868, os.path.join(AS, "iphone"), PHONE, "phone", 0.80, 0.13)
     portrait(2064, 2752, os.path.join(AS, "ipad"), TABLET, "tablet", 0.80, 0.05, size=int(2064 * 0.075))
     if glob.glob(os.path.join(RAW, "mac", "*.png")):
-        landscape(2880, 1800, os.path.join(AS, "mac"), [s for s in MAC if os.path.exists(os.path.join(RAW, "mac", f"{s[0]}.png"))])
+        landscape(2560, 1600, os.path.join(AS, "mac"), [s for s in MAC if os.path.exists(os.path.join(RAW, "mac", f"{s[0]}.png"))])
     portrait(1290, 2580, os.path.join(PLAY, "screenshots", "phone"), PHONE, "phone", 0.80, 0.13)
     portrait(1600, 2560, os.path.join(PLAY, "screenshots", "tablet"), TABLET, "tablet", 0.80, 0.05, size=int(1600 * 0.075))
     feature_graphic(os.path.join(PLAY, "feature-graphic.png"))
