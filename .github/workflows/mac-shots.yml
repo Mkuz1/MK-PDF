@@ -1,6 +1,6 @@
 # Mac App Store screenshots: builds the Mac App Store variant and captures real windows of it with the sample PDF,
-# one per screen (ScreenshotMode.swift). The PNGs come back as the "mac-shots" artifact; they are framed and
-# captioned by tools/store_screens.py from store/appstore/raw/mac/.
+# one per screen (ScreenshotMode.swift). The window PNGs are committed to store/appstore/raw/mac/ on the branch
+# that ran it; tools/store_screens.py frames and captions them.
 name: Mac screenshots
 
 on:
@@ -10,7 +10,7 @@ on:
     paths: [.github/workflows/mac-shots.yml, Sources/MKPDF/App/ScreenshotMode.swift]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   shots:
@@ -55,9 +55,12 @@ jobs:
             sleep 3
           done
           ls -la shots
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: mac-shots
-          path: shots/
-          retention-days: 3
+      - name: Commit the screens
+        run: |
+          mkdir -p store/appstore/raw/mac
+          cp shots/*.png store/appstore/raw/mac/ 2>/dev/null || true
+          rm -f store/appstore/raw/mac/screen-*.png
+          mkdir -p store/appstore/raw/mac/debug && cp shots/screen-*.png store/appstore/raw/mac/debug/ 2>/dev/null || true
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add store/appstore/raw/mac
+          git commit -qm "Mac App Store raw screens from mac-shots.yml [skip ci]" && git push origin "HEAD:${GITHUB_REF_NAME}" || echo "nothing new"

@@ -1,6 +1,7 @@
 # Google Play bundle on its own (no release): the "play" flavour, signed with the upload key in the repository
 # secrets, version code 1000 + commit count (the same rule as release.yml, so codes only go up).
-# Runs by hand, or when store/play/BUILD changes. The bundle is the "play-bundle" artifact.
+# Runs by hand, or when store/play/BUILD changes. The bundle is put on branch play-bundle-<version> of this repo
+# (like winstore-<version>), where the store pipeline picks it up; delete that branch after the upload.
 name: Play bundle
 
 on:
@@ -10,7 +11,7 @@ on:
     paths: [store/play/BUILD]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   bundle:
@@ -57,8 +58,13 @@ jobs:
           echo "::notice title=Play bundle::MK PDF $V, version code $APP_VERSION_CODE"
       - run: rm -f "$RUNNER_TEMP/release.p12"
         if: always()
-      - uses: actions/upload-artifact@v4
-        with:
-          name: play-bundle
-          path: cross/dist-play/*.aab
-          retention-days: 7
+      - name: Put the bundle on branch play-bundle-<version>
+        run: |
+          V=$(tr -d '[:space:]' < VERSION)
+          B=play-bundle-$V
+          mkdir -p "$RUNNER_TEMP/out" && cd "$RUNNER_TEMP/out"
+          git init -q -b "$B" && cp "$GITHUB_WORKSPACE"/cross/dist-play/*.aab .
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add . && git commit -qm "MK PDF $V Play bundle [skip ci]"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$B"
+          echo "::notice title=Play bundle::on branch $B"
