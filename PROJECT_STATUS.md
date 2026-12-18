@@ -17,6 +17,7 @@ View, edit (real text and images, including scans), sign, organize and convert P
 | In-app updates | Every copy checks GitHub Releases at launch, hourly and on focus |
 
 ## Recent changes
+- 2026-12-18: **Mac App Store build fix** (Apple marked the macOS 1.3.17 submission "Invalid Binary" right after it was submitted; the iPhone/iPad build is fine and in review). The SwiftPM-built bundle had no Xcode toolchain keys (DTXcode, DTSDKName, DTPlatformBuild, BuildMachineOSBuild…) and no privacy manifest. `build_app.sh` now writes those keys from the installed Xcode/SDK and copies `mac/PrivacyInfo.xcprivacy` (UserDefaults CA92.1, file timestamps C617.1/3B52.1, no tracking, no data collected); CI builds the MAS bundle and checks both. New Mac build resubmitted.
 
 - 2026-12-18: **Store listings refreshed for reach** (Mohamad: every listing should show all features in a catchy way with better store SEO). App Store: Arabic and French listings (name, subtitle, keywords, promo, description) and English keywords without words already in the name, ready for the first submission. All text in `store/listing-refresh.json`.
 - 2026-12-18: **Build files (GitHub Actions artifacts) now expire sooner** so the account's artifact storage stops filling up (it blocked MK Draw and MK Board builds on 18 Dec): 3 days for builds and screenshots, 7 days for store files (Play bundle, Microsoft Store package). Releases are unaffected; download a store file within 7 days of its run. Old artifacts were deleted by hand the same day.

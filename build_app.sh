@@ -40,6 +40,8 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN" "$APP/Contents/MacOS/MKPDF"
 cp cross/dist-core/core.js "$APP/Contents/Resources/core.js"
 cp cross/public/licenses.txt "$APP/Contents/Resources/licenses.txt"
+# Privacy manifest: which required-reason APIs the app uses and why (App Store rejects builds without one).
+cp mac/PrivacyInfo.xcprivacy "$APP/Contents/Resources/PrivacyInfo.xcprivacy"
 
 ICONSET=$(mktemp -d)/AppIcon.iconset
 mkdir -p "$ICONSET"
@@ -50,12 +52,39 @@ for s in 16 32 128 256 512; do
 done
 iconutil -c icns "$ICONSET" -o "$APP/Contents/Resources/AppIcon.icns"
 
+# Toolchain keys Xcode writes into every Info.plist. App Store Connect checks them to see which SDK and Xcode built the
+# app; a SwiftPM build has none, and the Mac App Store marks such a build "Invalid Binary" when it is submitted.
+SDK_VER=$(xcrun --sdk macosx --show-sdk-version 2>/dev/null || echo "")
+SDK_BUILD=$(xcrun --sdk macosx --show-sdk-build-version 2>/dev/null || echo "")
+XC_VER=$(xcodebuild -version 2>/dev/null | awk '/^Xcode/{print $2}')
+XC_BUILD=$(xcodebuild -version 2>/dev/null | awk '/^Build version/{print $3}')
+DTXCODE=""
+if [[ -n $XC_VER ]]; then
+  parts=(${(s:.:)XC_VER})
+  DTXCODE=$(printf "%d%d%d" "${parts[1]}" "${parts[2]:-0}" "${parts[3]:-0}")
+  [[ ${#DTXCODE} -lt 4 ]] && DTXCODE="0$DTXCODE"
+fi
+TOOLCHAIN_KEYS="  <key>CFBundleSupportedPlatforms</key><array><string>MacOSX</string></array>
+  <key>BuildMachineOSBuild</key><string>$(sw_vers -buildVersion)</string>
+  <key>DTCompiler</key><string>com.apple.compilers.llvm.clang.1_0</string>
+  <key>DTPlatformName</key><string>macosx</string>
+  <key>DTPlatformVersion</key><string>$SDK_VER</string>
+  <key>DTPlatformBuild</key><string>$SDK_BUILD</string>
+  <key>DTSDKName</key><string>macosx$SDK_VER</string>
+  <key>DTSDKBuild</key><string>$SDK_BUILD</string>"
+[[ -n $DTXCODE ]] && TOOLCHAIN_KEYS+="
+  <key>DTXcode</key><string>$DTXCODE</string>
+  <key>DTXcodeBuild</key><string>$XC_BUILD</string>"
+
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+  <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+  <key>CFBundleDevelopmentRegion</key><string>en</string>
   <key>CFBundleName</key><string>MK PDF</string>
+$TOOLCHAIN_KEYS
   <key>CFBundleDisplayName</key><string>MK PDF</string>
   <key>CFBundleIdentifier</key><string>com.mkoussa.mkpdf</string>
   <key>CFBundleExecutable</key><string>MKPDF</string>
@@ -81,6 +110,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 </dict>
 </plist>
 PLIST
+plutil -lint "$APP/Contents/Info.plist" >/dev/null
 
 # Ad-hoc signature (required to run on Apple Silicon). Set SIGN_IDENTITY to a Developer ID certificate
 # for a build Gatekeeper accepts without the right-click → Open step.

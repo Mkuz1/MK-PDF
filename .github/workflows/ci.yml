@@ -65,3 +65,10 @@ jobs:
       - run: cd cross && npm ci --no-audit --no-fund && npm run build:core
       - run: swift build -c release
       - run: swift run -c release MKPDFSelfTest
+      # The Mac App Store bundle carries Xcode's toolchain keys and a privacy manifest (Apple marks it Invalid Binary without them).
+      - run: MAS=1 ./build_app.sh
+      - run: |
+          P="build-appstore/MK PDF.app/Contents"
+          plutil -p "$P/Info.plist" | grep -E 'DTXcode|DTSDKName|DTPlatformBuild|BuildMachineOSBuild|CFBundleSupportedPlatforms'
+          plutil -lint "$P/Resources/PrivacyInfo.xcprivacy"
+          for k in DTXcode DTSDKName DTPlatformBuild DTSDKBuild BuildMachineOSBuild; do /usr/libexec/PlistBuddy -c "Print :$k" "$P/Info.plist" | grep -q . || { echo "::error::$k missing"; exit 1; }; done
