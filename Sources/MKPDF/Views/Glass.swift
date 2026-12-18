@@ -1,6 +1,6 @@
 import SwiftUI
 
-// Liquid Glass on macOS 26 and later, with matching materials on macOS 15.
+// MK Glass: the system glass on macOS 26 and later, with matching materials on macOS 15.
 
 extension View {
     /// A glass surface in a rounded rectangle; `tint` marks a selected state.

@@ -1,6 +1,6 @@
 # MK PDF: project status
 
-_Source of truth for this app's claude.ai chat. As of 2026-12-17._
+_Source of truth for this app's claude.ai chat. As of 2026-12-18._
 
 View, edit (real text and images, including scans), sign, organize and convert PDFs.
 
@@ -18,6 +18,8 @@ View, edit (real text and images, including scans), sign, organize and convert P
 
 ## Recent changes
 
+- 2026-12-18: The design is now called **MK Glass** (its old name was another company's design term) in all text, site, store copy and comments (Mohamad's choice). Code identifiers unchanged; no change to how the app looks or works.
+- 2026-12-18: Removed the old research notes about another PDF product from the repo. The app's features (done and planned) now live in `docs/FEATURES.md`; the test plan and bug log moved from `replica/` to `qa/`.
 - 2026-12-18: **Website SEO** (mkpdf.pages.dev): title 44 chars, description 157; FAQ structured data rebuilt from the 9 visible questions (had 7); sitemap date.
 - 2026-12-17: **Live on the Microsoft Store** (Microsoft's "processed" email; store page checked): https://apps.microsoft.com/detail/9NQHK5B206P7. mkpdf.pages.dev Windows card gets a Microsoft Store button before Installer and Portable (direct downloads kept), FAQ mentions the Store; koussa.net Windows row gets a Microsoft Store button (MK-APPS PR).
 - 2026-12-15: **Microsoft Store**: `windows-store.yml` builds the MSIX (`npm run dist:store`, appx settings in `cross/package.json`, tiles from `tools/winstore_assets.py`; the app's own updater is off in the Store copy via `process.windowsStore`) and puts it with the Store screenshots on branch `winstore-<version>` of this repo for upload (delete after). Submission 1 (1.3.17) sent for certification 2026-12-15 from Partner Center; it publishes automatically once certified (https://apps.microsoft.com/detail/9NQHK5B206P7). Captioned 2880x1800 screenshots (EN/AR/FR captions, English UI) from the real app UI: raw captures + sample PDF + capture script in `store/winstore/raw/`, framed by `tools/winstore_screens.py` into `store/winstore/screenshots/`. Listing text `store/winstore/listing.json`. `tools/msstore_submit.py` + the workflow's `submit` input send later versions through the Store API (secrets MSSTORE_TENANT_ID / MSSTORE_CLIENT_ID / MSSTORE_CLIENT_SECRET added 2026-12-15).
