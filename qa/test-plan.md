@@ -2,7 +2,7 @@
 
 Build: 8bf16ff + working-tree fixes  Date: 2026-11-05  Env: local Vite dev server (browser build of the shared app), Chromium 156, generated test files
 
-There was no `replica/recon.md`: MK PDF is our own app, not a clone, so the flows below come from its own
+The flows below come from MK PDF's own
 screens (Home, document toolbar, the eleven tool panels and the dialogs). The Mac app is separate Swift code and
 is not covered here.
 

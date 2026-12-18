@@ -98,7 +98,7 @@ Status: fixed in the working tree, not committed.
 
 Expected: Save and Undo visible with a document open.
 Actual: the toolbar's right end, with Undo, Redo, Organize, Save and All tools, sat past the screen edge.
-Evidence: F03-E3 failed with "viewport ratio 0" for Save; after the fix see `replica/evidence/phone-toolbar-after.png`.
+Evidence: F03-E3 failed with "viewport ratio 0" for Save; after the fix see `qa/evidence/phone-toolbar-after.png`.
 Fix: on narrow screens the quick tools scroll sideways between the page number and Undo/Redo/Save. The previous and
 next arrows, Organize and All tools are hidden there; the page box, the page swipe, the Tools button and the
 Organize panel cover them.
