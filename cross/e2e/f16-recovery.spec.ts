@@ -1,4 +1,4 @@
-import { test, expect, openDoc, panel, start, save, pdfInfo } from './helpers';
+import { test, expect, openDoc, panel, start, save, pdfInfo, drafts } from './helpers';
 
 test.describe('F16 unsaved work is recovered', () => {
   test('F16-H1 an unsaved change is offered back after the app restarts, and restores as unsaved', async ({ page, errors }) => {
@@ -6,7 +6,7 @@ test.describe('F16 unsaved work is recovered', () => {
     await panel(page, 'Organize');
     await page.getByRole('button', { name: 'Reverse page order' }).click();
     await expect(page.locator('.tab-name')).toHaveText('● report.pdf');
-    await page.waitForTimeout(1800); // the draft is written shortly after the change
+    await drafts(page, 1); // the draft is written shortly after the change
     await page.reload();
     const sheet = page.getByRole('dialog', { name: 'Restore unsaved changes?' });
     await expect(sheet).toContainText('report.pdf');
@@ -15,7 +15,7 @@ test.describe('F16 unsaved work is recovered', () => {
     const info = await pdfInfo((await save(page)).bytes);
     expect(info.pages.map((t) => t.match(/Report (\d)/)?.[1])).toEqual(['3', '2', '1']);
     // Saved: nothing to offer next time.
-    await page.waitForTimeout(300);
+    await drafts(page, 0);
     await page.reload();
     await expect(page.getByRole('heading', { name: 'MK PDF' })).toBeVisible();
     await expect(sheet).toHaveCount(0);
@@ -25,11 +25,12 @@ test.describe('F16 unsaved work is recovered', () => {
     await openDoc(page, 'report.pdf', 3);
     await panel(page, 'Organize');
     await page.getByRole('button', { name: 'Reverse page order' }).click();
-    await page.waitForTimeout(1800);
+    await expect(page.locator('.tab-name')).toHaveText('● report.pdf');
+    await drafts(page, 1);
     await page.reload();
     const sheet = page.getByRole('dialog', { name: 'Restore unsaved changes?' });
     await sheet.getByRole('button', { name: 'Discard' }).click();
-    await page.waitForTimeout(300);
+    await drafts(page, 0);
     await page.reload();
     await expect(page.getByRole('heading', { name: 'MK PDF' })).toBeVisible();
     await expect(sheet).toHaveCount(0);

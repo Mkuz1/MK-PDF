@@ -18,6 +18,7 @@ View, edit (real text and images, including scans), sign, organize and convert P
 
 ## Recent changes
 
+- 2026-12-18: **Fixed the flaky e2e test F16-E1** ("Discard forgets the draft"; its first try failed on 14 of the last 15 GitHub runs). Cause: the test waited a fixed 1.8 s after clicking Reverse, but the draft is only written 1.2 s after the edit *lands*, and on GitHub's slower runners the edit itself takes long enough that the reload came first, so no draft was offered. F16-H1 and F16-E1 now wait until the draft is really stored (new `drafts()` helper in `cross/e2e/helpers.ts`, reads IndexedDB) and, after Discard/Save, until it is gone. No app code changed. Also: the e2e job now keeps traces and screenshots of failures (`include-hidden-files`, the `.out` folder was skipped before).
 - 2026-12-18: The design is now called **MK Glass** (its old name was another company's design term) in all text, site, store copy and comments (Mohamad's choice). Code identifiers unchanged; no change to how the app looks or works.
 - 2026-12-18: Removed the old research notes about another PDF product from the repo. The app's features (done and planned) now live in `docs/FEATURES.md`; the test plan and bug log moved from `replica/` to `qa/`.
 - 2026-12-18: **Website SEO** (mkpdf.pages.dev): title 44 chars, description 157; FAQ structured data rebuilt from the 9 visible questions (had 7); sitemap date.
