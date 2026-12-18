@@ -48,7 +48,7 @@ How it works: `Sources/MKPDFCore` parses each page's content stream and tracks t
 
 ## Install
 
-From [Releases](https://github.com/mohamdbeam-star/MK-PDF/releases):
+From [Releases](https://github.com/Mkuz1/MK-PDF/releases):
 
 - **Mac:** `MK-PDF-x.y.z.dmg`. Open it and drag **MK PDF** into Applications. The build is ad-hoc signed, so the first time, right-click the app and choose **Open**.
 - **Windows:** `MK-PDF-x.y.z-win-x64.exe` installs for the current user only, with no administrator rights. `MK-PDF-x.y.z-portable.exe` runs without installing. SmartScreen may warn about an unsigned app: choose **More info → Run anyway**.

@@ -12,7 +12,7 @@ View, edit (real text and images, including scans), sign, organize and convert P
 | Platforms | Mac (native SwiftUI), Windows (Electron, installer + portable), Android (Capacitor APK), iPhone/iPad (unsigned IPA, sideload) |
 | Downloads | GitHub releases in this repo (`v1.3.17`), built by `release.yml` on a `v*` tag |
 | Website | **https://mkpdf.pages.dev** (`docs/`, auto-deploys via `pages.yml` to Pages project `mkpdf`) |
-| App Store / Play | Not live (store edition files exist: `STORE.md`, `MKPDF-AppStore.entitlements`) |
+| App Store / Play | **Submitting (2026-12-17)**: App Store iPhone/iPad (Capacitor) + Mac (native, Mac App Store build) under one record `com.mkoussa.mkpdf`; Google Play closed test `com.mkoussa.mkpdf` (production after 12 testers x 14 days). Not live yet: no store badges until the store pages show the app |
 | Microsoft Store | **Live since 2026-12-17**: https://apps.microsoft.com/detail/9NQHK5B206P7 (store page verified; submitted 2026-12-15, 1.3.17 x64 appx, free, Productivity, rated 3+): name "MK PDF" reserved, Store ID 9NQHK5B206P7, identity `MKOUSSA.MKPDF`, publisher MKOUSSA. The direct Windows installer and portable exe stay |
 | In-app updates | Every copy checks GitHub Releases at launch, hourly and on focus |
 
@@ -23,6 +23,7 @@ View, edit (real text and images, including scans), sign, organize and convert P
 - 2026-12-18: The design is now called **MK Glass** (its old name was another company's design term) in all text, site, store copy and comments (Mohamad's choice). Code identifiers unchanged; no change to how the app looks or works.
 - 2026-12-18: Removed the old research notes about another PDF product from the repo. The app's features (done and planned) now live in `docs/FEATURES.md`; the test plan and bug log moved from `replica/` to `qa/`.
 - 2026-12-18: **Website SEO** (mkpdf.pages.dev): title 44 chars, description 157; FAQ structured data rebuilt from the 9 visible questions (had 7); sitemap date.
+- 2026-12-17: **App Store + Google Play submission prep** (branch `claude/project-thread-eehve9`, PR open): privacy policy and support pages on the site (`docs/privacy.html`, `docs/support.html`, footer + sitemap); every link to the old `mohamdbeam-star` account replaced (Mac privacy link and updater repo, phone/Windows updater, electron-builder publish owner, README, STORE.md, PRIVACY.md); iPhone/iPad password protect and unlock now use Apple's PDFKit (`PdfSecurityPlugin` in `cross/ios/App/App/NativePlugins.swift`, `security.ts` calls it on iOS) so the App Store build ships no encryption code of its own (`ITSAppUsesNonExemptEncryption` stays false); phone tools sheet gets a near-solid background (`--sheet`) so its text stays readable over the page; store listing text `store/appstore/metadata.json` and `store/play/listing.json` (name "MK PDF: Edit, Sign & Scan"); captioned screenshots for iPhone 6.9", iPad 13", Play phone/tablet, feature graphic and icon (`tools/store_screens.py`, raw captures by `store/appstore/raw/shots-mobile.cjs`); Mac screenshots captured from the real Mac App Store build by `mac-shots.yml` (`MKPDF_SHOT` env, `ScreenshotMode.swift`); `play-bundle.yml` builds the Play bundle alone; Android version codes are now 1000 + commit count in both workflows (codes only go up); `build_app.sh` takes `ENTITLEMENTS_FILE`. Uploads and submissions run from the private repo Mkuz1/mk-analyst (`store-publish`, same as MK Prod and MK Draw).
 - 2026-12-17: **Live on the Microsoft Store** (Microsoft's "processed" email; store page checked): https://apps.microsoft.com/detail/9NQHK5B206P7. mkpdf.pages.dev Windows card gets a Microsoft Store button before Installer and Portable (direct downloads kept), FAQ mentions the Store; koussa.net Windows row gets a Microsoft Store button (MK-APPS PR).
 - 2026-12-15: **Microsoft Store**: `windows-store.yml` builds the MSIX (`npm run dist:store`, appx settings in `cross/package.json`, tiles from `tools/winstore_assets.py`; the app's own updater is off in the Store copy via `process.windowsStore`) and puts it with the Store screenshots on branch `winstore-<version>` of this repo for upload (delete after). Submission 1 (1.3.17) sent for certification 2026-12-15 from Partner Center; it publishes automatically once certified (https://apps.microsoft.com/detail/9NQHK5B206P7). Captioned 2880x1800 screenshots (EN/AR/FR captions, English UI) from the real app UI: raw captures + sample PDF + capture script in `store/winstore/raw/`, framed by `tools/winstore_screens.py` into `store/winstore/screenshots/`. Listing text `store/winstore/listing.json`. `tools/msstore_submit.py` + the workflow's `submit` input send later versions through the Store API (secrets MSSTORE_TENANT_ID / MSSTORE_CLIENT_ID / MSSTORE_CLIENT_SECRET added 2026-12-15).
 - 2026-12-13: New workflow `keep-latest-build.yml`: after each build it deletes older copies of the build files (GitHub Actions artifacts) and keeps only the newest of each, so the account's artifact storage quota doesn't fill up again (it was full on 2026-12-13 and blocked uploads; 803 old artifacts, about 22 GB, were deleted across all repos). Also runs weekly and by hand. GitHub releases are not affected.
@@ -34,7 +35,7 @@ View, edit (real text and images, including scans), sign, organize and convert P
 
 - Merge the Microsoft Store link PRs (MK-PDF, MK-APPS), then check mkpdf.pages.dev and koussa.net.
 - `ci.yml` (runs on every push to main) had one existing failing app test on 2026-11-26, unrelated to the site.
-- README install links point at `mohamdbeam-star/MK-PDF`; switch to `Mkuz1/MK-PDF`.
+- App Store: create the record (iOS + macOS), upload, submit; Play: create the app, App content, closed test with 12 testers for 14 days, then production. Add store badges to mkpdf.pages.dev and koussa.net only once live.
 
 ## Rules for every MK app (decided in the MK APPS project)
 
@@ -47,4 +48,4 @@ View, edit (real text and images, including scans), sign, organize and convert P
 - **Mohamad merges pull requests himself** (Claude Code's auto mode on the Mac blocks `gh pr merge`).
 
 ---
-_Last updated 2026-11-27. Update this file with every change to the app._
+_Last updated 2026-12-17. Update this file with every change to the app._

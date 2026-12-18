@@ -317,7 +317,7 @@ function DraftsDialog({ drafts }: { drafts: import('../app/drafts').Draft[] }) {
 }
 
 /** Version, what the app does with your files (nothing leaves the device), and the open-source licences. */
-export const PRIVACY_URL = 'https://github.com/mohamdbeam-star/MK-PDF/blob/main/PRIVACY.md';
+export const PRIVACY_URL = 'https://mkpdf.pages.dev/privacy.html';
 function AboutDialog() {
   const [licences, setLicences] = useState<string | null>(null);
   const show = async () => setLicences(await fetch(new URL('licenses.txt', document.baseURI)).then((r) => (r.ok ? r.text() : Promise.reject())).catch(() => 'The licence texts could not be loaded.'));

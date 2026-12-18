@@ -3,6 +3,7 @@ import SwiftUI
 import Capacitor
 import UniformTypeIdentifiers
 import UserNotifications
+import PDFKit
 #if canImport(Translation)
 import Translation
 #endif
@@ -13,6 +14,7 @@ class MainViewController: CAPBridgeViewController {
         bridge?.registerPluginInstance(OpenFilePlugin())
         bridge?.registerPluginInstance(TranslatePlugin())
         bridge?.registerPluginInstance(UpdaterPlugin())
+        bridge?.registerPluginInstance(PdfSecurityPlugin())
     }
 }
 
@@ -210,3 +212,59 @@ struct TranslationRunner: View {
     }
 }
 #endif
+
+/// Password protection on iPhone and iPad goes through Apple's PDFKit, so the app ships no encryption code of
+/// its own (App Store export compliance: ITSAppUsesNonExemptEncryption stays false). PDFKit writes AES-256.
+@objc(PdfSecurityPlugin)
+public class PdfSecurityPlugin: CAPPlugin, CAPBridgedPlugin {
+    public let identifier = "PdfSecurityPlugin"
+    public let jsName = "PdfSecurity"
+    public let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "encrypt", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "decrypt", returnType: CAPPluginReturnPromise),
+    ]
+
+    private func load(_ call: CAPPluginCall) -> PDFDocument? {
+        guard let b64 = call.getString("data"), let data = Data(base64Encoded: b64), let doc = PDFDocument(data: data) else {
+            call.reject("This PDF can't be read.")
+            return nil
+        }
+        return doc
+    }
+
+    @objc func encrypt(_ call: CAPPluginCall) {
+        DispatchQueue.global(qos: .userInitiated).async {
+            guard let doc = self.load(call) else { return }
+            let owner = call.getString("owner").flatMap { $0.isEmpty ? nil : $0 } ?? UUID().uuidString
+            var options: [PDFDocumentWriteOption: Any] = [.ownerPasswordOption: owner]
+            if let user = call.getString("user"), !user.isEmpty { options[.userPasswordOption] = user }
+            var perms: UInt = PDFAccessPermissions.allowsContentAccessibility.rawValue
+            if call.getBool("print") ?? true {
+                perms |= PDFAccessPermissions.allowsLowQualityPrinting.rawValue | PDFAccessPermissions.allowsHighQualityPrinting.rawValue
+            }
+            if call.getBool("copy") ?? true { perms |= PDFAccessPermissions.allowsContentCopying.rawValue }
+            if call.getBool("modify") ?? true {
+                perms |= PDFAccessPermissions.allowsDocumentChanges.rawValue | PDFAccessPermissions.allowsDocumentAssembly.rawValue
+            }
+            if call.getBool("annotate") ?? true {
+                perms |= PDFAccessPermissions.allowsCommenting.rawValue | PDFAccessPermissions.allowsFormFieldEntry.rawValue
+            }
+            options[.accessPermissionsOption] = NSNumber(value: perms)
+            guard let out = doc.dataRepresentation(options: options) else { call.reject("Couldn't protect this PDF."); return }
+            call.resolve(["data": out.base64EncodedString()])
+        }
+    }
+
+    @objc func decrypt(_ call: CAPPluginCall) {
+        DispatchQueue.global(qos: .userInitiated).async {
+            guard let doc = self.load(call) else { return }
+            if doc.isLocked && !doc.unlock(withPassword: call.getString("password") ?? "") {
+                call.reject("Wrong password.")
+                return
+            }
+            // Written without password options, the unlocked document comes out unprotected.
+            guard let out = doc.dataRepresentation() else { call.reject("Couldn't unlock this PDF."); return }
+            call.resolve(["data": out.base64EncodedString()])
+        }
+    }
+}

@@ -48,4 +48,4 @@ If this policy changes, the new version will be published at this address with a
 
 ## Contact
 
-Questions: open an issue at https://github.com/mohamdbeam-star/MK-PDF/issues
+Questions: mkoussa1989@gmail.com (support: https://mkpdf.pages.dev/support.html)

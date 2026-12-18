@@ -1,0 +1,23 @@
+{
+  "bundleId": "com.mkoussa.mkpdf",
+  "versionString": "1.3.17",
+  "locale": "en-US",
+  "primaryCategory": "PRODUCTIVITY",
+  "secondaryCategory": "BUSINESS",
+  "copyright": "2026 MK Apps",
+  "name": "MK PDF: Edit, Sign & Scan",
+  "subtitle": "PDF editor, OCR and converter",
+  "privacyPolicyUrl": "https://mkpdf.pages.dev/privacy.html",
+  "supportUrl": "https://mkpdf.pages.dev/support.html",
+  "marketingUrl": "https://mkpdf.pages.dev",
+  "keywords": "pdf,editor,edit,sign,scan,ocr,convert,word,fill,form,merge,split,compress,redact,arabic,annotate",
+  "promotionalText": "Edit the real text of any PDF, sign forms, turn scans into editable text and convert to Word or Excel. Offline, private and free.",
+  "description": "Every PDF tool, on your iPhone, iPad and Mac. MK PDF is a complete PDF editor that works entirely on your device.\n\nEDIT THE REAL TEXT\n• Tap a paragraph and retype it: MK PDF keeps the document's own font, size and colour and rewraps the text\n• Move, resize, replace or delete images\n• Find and replace across the whole document\n\nSCANS BECOME EDITABLE\n• Recognize text in scanned pages, in English and Arabic\n• Straighten and clean crooked scans, then edit them like any other PDF\n\nCONVERT\n• PDF to Word, Excel, PowerPoint, web page, Markdown and more, keeping layout, tables and images\n• Export just part of a page, or turn photos into a PDF\n\nFILL, SIGN AND COMMENT\n• Fill any form, draw or type your signature and initials\n• Highlights, notes, shapes, stamps and dates\n\nORGANIZE AND PROTECT\n• Reorder, rotate, split, combine and extract pages\n• Lock a PDF with a password and choose who can print, copy or change it\n• Redact for good, compress, repair damaged files and compare two versions\n\nPRIVATE BY DESIGN\nNo account, no ads, no tracking. Everything happens on your device, even text recognition. Nothing is uploaded.\n\nMK PDF is free, with no purchases.",
+  "ageRatingYes": [],
+  "screenshots": {
+    "APP_IPHONE_67": "screenshots/iphone",
+    "APP_IPAD_PRO_3GEN_129": "screenshots/ipad",
+    "APP_DESKTOP": "screenshots/mac"
+  },
+  "reviewNotes": "MK PDF is a PDF editor. It needs no account and no network: everything happens on the device.\nTo try the main feature: tap Open on the home screen, pick any PDF, tap the Edit Text & Images button in the toolbar, tap a paragraph, change the text and tap Done Editing. All other tools are under the Tools button (iPhone) or All tools (iPad, Mac).\nPassword protection uses Apple's PDFKit. No purchases, no ads, no tracking, no sign-in."
+}

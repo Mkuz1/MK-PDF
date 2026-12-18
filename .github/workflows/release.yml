@@ -84,6 +84,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # the version code is 1000 + the commit count (as in play-bundle.yml)
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -115,13 +117,13 @@ jobs:
       - name: Build signed APK (release page) and app bundle (Google Play)
         working-directory: cross/android
         env:
-          APP_VERSION_CODE: ${{ github.run_number }}
           KEYSTORE_FILE: ${{ runner.temp }}/release.p12
           KEYSTORE_PASSWORD: ${{ steps.key.outputs.permanent == 'true' && secrets.ANDROID_KEYSTORE_PASSWORD || 'temporary1' }}
           KEY_ALIAS: ${{ steps.key.outputs.permanent == 'true' && secrets.ANDROID_KEY_ALIAS || 'mkpdf' }}
           KEY_PASSWORD: ${{ steps.key.outputs.permanent == 'true' && secrets.ANDROID_KEY_PASSWORD || 'temporary1' }}
         run: |
           chmod +x gradlew
+          export APP_VERSION_CODE=$((1000 + $(git rev-list --count HEAD)))
           ./gradlew assembleDirectRelease bundlePlayRelease --no-daemon --warning-mode=summary
           V=$(tr -d '[:space:]' < ../../VERSION)
           mkdir -p ../dist-android ../dist-play

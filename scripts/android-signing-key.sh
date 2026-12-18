@@ -3,7 +3,7 @@
 # every release APK installs over the previous one. Keep ~/Documents/MKPDF-keys safe (e.g. in your password
 # manager): with a different key, Android refuses to update the app and it must be uninstalled first.
 set -euo pipefail
-REPO=mohamdbeam-star/MK-PDF
+REPO=Mkuz1/MK-PDF
 DIR=~/Documents/MKPDF-keys
 mkdir -p "$DIR" && cd "$DIR"
 [[ -f mkpdf-android.p12 ]] && { echo "A key already exists in $DIR; not replacing it."; exit 1; }

@@ -4,7 +4,7 @@ import { showToast } from '../app/store';
 
 interface Release { version: string; page: string; asset: string; name: string; notes: string }
 export const update = signal<Release | null>(null);
-const REPO = 'mohamdbeam-star/MK-PDF';
+const REPO = 'Mkuz1/MK-PDF';
 
 export function isNewer(a: string, b: string) {
   const pa = a.split('.').map(Number), pb = b.split('.').map(Number);

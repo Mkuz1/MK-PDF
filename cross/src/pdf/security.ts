@@ -34,14 +34,28 @@ async function run(args: string[], input: Uint8Array): Promise<Uint8Array> {
 
 export interface Protection { user?: string; owner: string; print: boolean; copy: boolean; modify: boolean; annotate: boolean }
 
-export function encrypt(bytes: Uint8Array, p: Protection): Promise<Uint8Array> {
+// iPhone and iPad: PDFKit does the encryption (see PdfSecurityPlugin in ios/App/App/NativePlugins.swift), so the
+// App Store build carries no encryption code of its own.
+const onIos = () => typeof window !== 'undefined' && window.Capacitor?.isNativePlatform() && window.Capacitor.getPlatform() === 'ios';
+const toB64 = (b: Uint8Array) => { let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(s); };
+const fromB64 = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+type PdfSecurity = {
+  encrypt(o: Protection & { data: string }): Promise<{ data: string }>;
+  decrypt(o: { data: string; password: string }): Promise<{ data: string }>;
+};
+let native: Promise<PdfSecurity> | null = null;
+const pdfSecurity = () => (native ??= import('@capacitor/core').then(({ registerPlugin }) => registerPlugin<PdfSecurity>('PdfSecurity')));
+
+export async function encrypt(bytes: Uint8Array, p: Protection): Promise<Uint8Array> {
+  if (onIos()) return fromB64((await (await pdfSecurity()).encrypt({ ...p, data: toB64(bytes) })).data);
   const args = ['$IN', '--encrypt', p.user ?? '', p.owner || crypto.randomUUID(), '256',
     `--print=${p.print ? 'full' : 'none'}`, `--extract=${p.copy ? 'y' : 'n'}`, `--modify=${p.modify ? 'all' : 'none'}`,
     `--annotate=${p.annotate ? 'y' : 'n'}`, '--', '$OUT'];
   return run(args, bytes);
 }
 
-export function decrypt(bytes: Uint8Array, password: string): Promise<Uint8Array> {
+export async function decrypt(bytes: Uint8Array, password: string): Promise<Uint8Array> {
+  if (onIos()) return fromB64((await (await pdfSecurity()).decrypt({ data: toB64(bytes), password })).data);
   return run([`--password=${password}`, '--decrypt', '$IN', '$OUT'], bytes);
 }
 

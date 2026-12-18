@@ -50,7 +50,7 @@ struct UpdateBanner: View {
 /// Checks GitHub Releases for a newer MK PDF and offers to download it.
 final class UpdateChecker: ObservableObject {
     static let shared = UpdateChecker()
-    static let repository = "mohamdbeam-star/MK-PDF"
+    static let repository = "Mkuz1/MK-PDF"
 
     struct Release: Equatable {
         let version: String
