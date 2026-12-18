@@ -1,17 +1,4 @@
-import { test, expect, openDoc, panel, start, save, pdfInfo } from './helpers';
-
-// Number of drafts the app has written to its IndexedDB store (they are written ~1.2 s after the last change, later
-// when the machine is busy, so tests wait for the write instead of sleeping a fixed time).
-const draftCount = (page: import('@playwright/test').Page) => page.evaluate(() => new Promise<number>((resolve) => {
-  const open = indexedDB.open('mkpdf', 1);
-  open.onupgradeneeded = () => open.result.createObjectStore('drafts', { keyPath: 'key' });
-  open.onsuccess = () => {
-    const req = open.result.transaction('drafts', 'readonly').objectStore('drafts').count();
-    req.onsuccess = () => { open.result.close(); resolve(req.result); };
-    req.onerror = () => { open.result.close(); resolve(-1); };
-  };
-  open.onerror = () => resolve(-1);
-}));
+import { test, expect, openDoc, panel, start, save, pdfInfo, drafts } from './helpers';
 
 test.describe('F16 unsaved work is recovered', () => {
   test('F16-H1 an unsaved change is offered back after the app restarts, and restores as unsaved', async ({ page, errors }) => {
@@ -19,7 +6,7 @@ test.describe('F16 unsaved work is recovered', () => {
     await panel(page, 'Organize');
     await page.getByRole('button', { name: 'Reverse page order' }).click();
     await expect(page.locator('.tab-name')).toHaveText('● report.pdf');
-    await expect.poll(() => draftCount(page), { timeout: 15000 }).toBe(1); // the draft is written shortly after the change
+    await drafts(page, 1); // the draft is written shortly after the change
     await page.reload();
     const sheet = page.getByRole('dialog', { name: 'Restore unsaved changes?' });
     await expect(sheet).toContainText('report.pdf');
@@ -28,7 +15,7 @@ test.describe('F16 unsaved work is recovered', () => {
     const info = await pdfInfo((await save(page)).bytes);
     expect(info.pages.map((t) => t.match(/Report (\d)/)?.[1])).toEqual(['3', '2', '1']);
     // Saved: nothing to offer next time.
-    await page.waitForTimeout(300);
+    await drafts(page, 0);
     await page.reload();
     await expect(page.getByRole('heading', { name: 'MK PDF' })).toBeVisible();
     await expect(sheet).toHaveCount(0);
@@ -38,11 +25,12 @@ test.describe('F16 unsaved work is recovered', () => {
     await openDoc(page, 'report.pdf', 3);
     await panel(page, 'Organize');
     await page.getByRole('button', { name: 'Reverse page order' }).click();
-    await expect.poll(() => draftCount(page), { timeout: 15000 }).toBe(1);
+    await expect(page.locator('.tab-name')).toHaveText('● report.pdf');
+    await drafts(page, 1);
     await page.reload();
     const sheet = page.getByRole('dialog', { name: 'Restore unsaved changes?' });
     await sheet.getByRole('button', { name: 'Discard' }).click();
-    await expect.poll(() => draftCount(page), { timeout: 15000 }).toBe(0);
+    await drafts(page, 0);
     await page.reload();
     await expect(page.getByRole('heading', { name: 'MK PDF' })).toBeVisible();
     await expect(sheet).toHaveCount(0);

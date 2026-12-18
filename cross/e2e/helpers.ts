@@ -126,3 +126,19 @@ export async function answer(page: Page, value: string) {
 }
 
 export const tool = (page: Page, title: string) => page.getByTitle(title, { exact: true }).first().click();
+
+/** How many unsaved-work drafts the app has stored in this browser (see src/app/drafts.ts). */
+export const draftCount = (page: Page) => page.evaluate(() => new Promise<number>((resolve, reject) => {
+  const open = indexedDB.open('mkpdf', 1);
+  open.onupgradeneeded = () => open.result.createObjectStore('drafts', { keyPath: 'key' });
+  open.onerror = () => reject(open.error);
+  open.onsuccess = () => {
+    const req = open.result.transaction('drafts').objectStore('drafts').count();
+    req.onsuccess = () => { open.result.close(); resolve(req.result); };
+    req.onerror = () => { open.result.close(); reject(req.error); };
+  };
+}));
+
+/** Waits until the app has stored exactly `n` drafts. A draft is written about 1.2 s after the last change, plus the
+ *  time to serialise the document, so a fixed wait is a race on a busy machine. */
+export const drafts = (page: Page, n: number) => expect.poll(() => draftCount(page), { message: `${n} stored draft(s)` }).toBe(n);

@@ -48,7 +48,8 @@ jobs:
         with:
           name: e2e-results
           path: cross/e2e/.out
-          retention-days: 14
+          include-hidden-files: true
+          retention-days: 3
 
   mac:
     runs-on: macos-26

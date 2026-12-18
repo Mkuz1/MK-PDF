@@ -40,6 +40,7 @@ jobs:
         with:
           name: mac
           path: MK-PDF-*.dmg
+          retention-days: 3
 
   windows:
     runs-on: windows-latest
@@ -77,6 +78,7 @@ jobs:
           path: |
             cross/release/MK-PDF-*-win-x64.exe
             cross/release/MK-PDF-*-portable.exe
+          retention-days: 3
 
   android:
     runs-on: ubuntu-latest
@@ -133,10 +135,12 @@ jobs:
         with:
           name: android
           path: cross/dist-android/*
+          retention-days: 3
       - uses: actions/upload-artifact@v4
         with:
           name: android-play
           path: cross/dist-play/*.aab
+          retention-days: 7
 
   iphone:
     runs-on: macos-26
@@ -169,6 +173,7 @@ jobs:
         with:
           name: iphone
           path: cross/dist-ios/*.ipa
+          retention-days: 3
 
   publish:
     needs: [mac, windows, android, iphone]
