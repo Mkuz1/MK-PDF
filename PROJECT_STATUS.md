@@ -18,6 +18,7 @@ View, edit (real text and images, including scans), sign, organize and convert P
 
 ## Recent changes
 
+- 2026-12-18: The design is now called **MK Glass** (its old name was another company's design term) in all text, site, store copy and comments (Mohamad's choice). Code identifiers unchanged; no change to how the app looks or works.
 - 2026-12-18: Removed the old research notes about another PDF product from the repo. The app's features (done and planned) now live in `docs/FEATURES.md`; the test plan and bug log moved from `replica/` to `qa/`.
 - 2026-12-18: **Website SEO** (mkpdf.pages.dev): title 44 chars, description 157; FAQ structured data rebuilt from the 9 visible questions (had 7); sitemap date.
 - 2026-12-17: **Live on the Microsoft Store** (Microsoft's "processed" email; store page checked): https://apps.microsoft.com/detail/9NQHK5B206P7. mkpdf.pages.dev Windows card gets a Microsoft Store button before Installer and Portable (direct downloads kept), FAQ mentions the Store; koussa.net Windows row gets a Microsoft Store button (MK-APPS PR).
