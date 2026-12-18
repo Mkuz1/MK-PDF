@@ -1,0 +1,26 @@
+{
+  "note": "Store listing text refreshed 2026-12-18 (thread \"Refresh all store listings for reach\"). Google Play text is pushed with mk-analyst listing-push/; App Store text goes with the next App Store version.",
+  "appStore": {
+    "bundleId": "com.mkoussa.mkpdf",
+    "locales": {
+      "en-US": {
+        "subtitle": "PDF editor, OCR and converter",
+        "keywords": "pdf,editor,sign,ocr,convert,word,fill,form,merge,split,compress,redact,annotate,reader"
+      },
+      "ar-SA": {
+        "subtitle": "محرر PDF وتحويل ونص من الصور",
+        "keywords": "pdf,محرر,تعديل,توقيع,ماسح,ocr,تحويل,word,دمج,تقسيم,ضغط,نماذج,قارئ,عربي",
+        "name": "MK PDF: تعديل وتوقيع ومسح",
+        "promotionalText": "عدّل النص الحقيقي لأي PDF، ووقّع النماذج، وحوّل الصفحات الممسوحة إلى نص قابل للتعديل، وصدّر إلى Word وExcel. كل شيء على جهازك، مجانًا.",
+        "description": "كل أدوات PDF على جهازك. MK PDF محرّر PDF كامل يعمل بالكامل على جهازك.\n\nعدّل النص الحقيقي\n• اضغط فقرة وأعد كتابتها: يحافظ MK PDF على خط المستند وحجمه ولونه ويعيد ترتيب الأسطر\n• حرّك الصور أو غيّر حجمها أو استبدلها أو احذفها\n• بحث واستبدال في المستند كله\n\nالصفحات الممسوحة تصبح قابلة للتعديل\n• استخرج النص من الصفحات الممسوحة، بالعربية والإنجليزية\n• قوّم المسح المائل ونظّفه، ثم عدّله كأي PDF\n\nحوّل\n• من PDF إلى Word وExcel وPowerPoint وصفحة ويب وMarkdown وغيرها، مع الحفاظ على التنسيق والجداول والصور\n• صدّر جزءًا من صفحة فقط، أو حوّل الصور إلى PDF\n\nاملأ ووقّع وعلّق\n• املأ أي نموذج، وارسم توقيعك أو اكتبه مع الأحرف الأولى\n• تظليل وملاحظات وأشكال وأختام وتواريخ\n\nنظّم واحمِ\n• أعد ترتيب الصفحات وتدويرها وتقسيمها ودمجها واستخراجها\n• اقفل الملف بكلمة مرور واختر من يطبع أو ينسخ أو يعدّل\n• إخفاء نهائي للمعلومات، وضغط، وإصلاح الملفات التالفة، ومقارنة نسختين\n\nخاص منذ التصميم\nبلا حساب، بلا إعلانات، بلا تتبّع. كل شيء يحدث على جهازك، حتى التعرّف على النص. لا يُرفع شيء.\n\nMK PDF مجاني، بلا مشتريات."
+      },
+      "fr-FR": {
+        "subtitle": "Éditeur PDF, OCR et conversion",
+        "keywords": "éditeur,modifier,signer,ocr,convertir,word,formulaire,fusionner,compresser,annoter,lecteur,scanner",
+        "name": "MK PDF : Modifier et Signer",
+        "promotionalText": "Modifiez le vrai texte de n'importe quel PDF, signez vos formulaires, rendez les scans modifiables et exportez vers Word ou Excel. Tout sur votre appareil, gratuit.",
+        "description": "Tous les outils PDF, sur votre appareil. MK PDF est un éditeur PDF complet qui fonctionne entièrement en local.\n\nMODIFIEZ LE VRAI TEXTE\n• Touchez un paragraphe et retapez-le : MK PDF garde la police, la taille et la couleur du document et remet le texte en forme\n• Déplacez, redimensionnez, remplacez ou supprimez les images\n• Rechercher et remplacer dans tout le document\n\nLES SCANS DEVIENNENT MODIFIABLES\n• Reconnaissance du texte des pages scannées, en français, anglais et arabe\n• Redressez et nettoyez les scans de travers, puis modifiez-les comme n'importe quel PDF\n\nCONVERTISSEZ\n• PDF vers Word, Excel, PowerPoint, page web, Markdown et plus, en gardant mise en page, tableaux et images\n• Exportez une partie de page seulement, ou transformez des photos en PDF\n\nREMPLISSEZ, SIGNEZ, ANNOTEZ\n• Remplissez n'importe quel formulaire, dessinez ou tapez signature et initiales\n• Surlignages, notes, formes, tampons et dates\n\nORGANISEZ ET PROTÉGEZ\n• Réordonnez, pivotez, divisez, fusionnez et extrayez des pages\n• Verrouillez un PDF par mot de passe et choisissez qui peut imprimer, copier ou modifier\n• Caviardage définitif, compression, réparation des fichiers abîmés et comparaison de deux versions\n\nPRIVÉ PAR CONCEPTION\nSans compte, sans pub, sans pistage. Tout se passe sur votre appareil, même la reconnaissance du texte. Rien n'est envoyé.\n\nMK PDF est gratuit, sans achats."
+      }
+    }
+  }
+}
