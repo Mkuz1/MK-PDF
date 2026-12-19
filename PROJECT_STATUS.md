@@ -12,11 +12,13 @@ View, edit (real text and images, including scans), sign, organize and convert P
 | Platforms | Mac (native SwiftUI), Windows (Electron, installer + portable), Android (Capacitor APK), iPhone/iPad (unsigned IPA, sideload) |
 | Downloads | GitHub releases in this repo (`v1.3.17`), built by `release.yml` on a `v*` tag |
 | Website | **https://mkpdf.pages.dev** (`docs/`, auto-deploys via `pages.yml` to Pages project `mkpdf`) |
-| App Store / Play | **Submitting (2026-12-17)**: App Store iPhone/iPad (Capacitor) + Mac (native, Mac App Store build) under one record `com.mkoussa.mkpdf`; Google Play closed test `com.mkoussa.mkpdf` (production after 12 testers x 14 days). Not live yet: no store badges until the store pages show the app |
+| App Store / Play | **In review**: App Store record `com.mkoussa.mkpdf` (Apple ID 6848466945): iPhone/iPad 1.3.17 (316) submitted 2026-12-18, native Mac 1.3.17 (332) resubmitted 2026-12-18 after the Invalid Binary fix; both WAITING_FOR_REVIEW. Google Play app `com.mkoussa.mkpdf` (app id 4975444725265975311): closed test 1.3.17 (1052) on Alpha, 178 countries, testers = Mushaf Testers, sent for review 2026-12-19; production after 12 testers x 14 days. No store badges until the store pages show the app |
 | Microsoft Store | **Live since 2026-12-17**: https://apps.microsoft.com/detail/9NQHK5B206P7 (store page verified; submitted 2026-12-15, 1.3.17 x64 appx, free, Productivity, rated 3+): name "MK PDF" reserved, Store ID 9NQHK5B206P7, identity `MKOUSSA.MKPDF`, publisher MKOUSSA. The direct Windows installer and portable exe stay |
 | In-app updates | Every copy checks GitHub Releases at launch, hourly and on focus |
 
 ## Recent changes
+- 2026-12-19: **Google Play closed test sent for review**: App content done (privacy policy, ads no, data safety no data collected, target audience 13+, content rating via IARC questionnaire, all "No", Mohamad accepted IARC terms), category Productivity, release 1.3.17 (1052) on Alpha sent to Google.
+- 2026-12-18: **Mac App Store build fix** (Apple marked the macOS 1.3.17 submission "Invalid Binary" right after it was submitted; the iPhone/iPad build is fine and in review). The SwiftPM-built bundle had no Xcode toolchain keys (DTXcode, DTSDKName, DTPlatformBuild, BuildMachineOSBuild…) and no privacy manifest. `build_app.sh` now writes those keys from the installed Xcode/SDK and copies `mac/PrivacyInfo.xcprivacy` (UserDefaults CA92.1, file timestamps C617.1/3B52.1, no tracking, no data collected); CI builds the MAS bundle and checks both. New Mac build resubmitted.
 
 - 2026-12-18: **Store listings refreshed for reach** (Mohamad: every listing should show all features in a catchy way with better store SEO). App Store: Arabic and French listings (name, subtitle, keywords, promo, description) and English keywords without words already in the name, ready for the first submission. All text in `store/listing-refresh.json`.
 - 2026-12-18: **Build files (GitHub Actions artifacts) now expire sooner** so the account's artifact storage stops filling up (it blocked MK Draw and MK Board builds on 18 Dec): 3 days for builds and screenshots, 7 days for store files (Play bundle, Microsoft Store package). Releases are unaffected; download a store file within 7 days of its run. Old artifacts were deleted by hand the same day.
@@ -36,7 +38,7 @@ View, edit (real text and images, including scans), sign, organize and convert P
 
 - Merge the Microsoft Store link PRs (MK-PDF, MK-APPS), then check mkpdf.pages.dev and koussa.net.
 - `ci.yml` (runs on every push to main) had one existing failing app test on 2026-11-26, unrelated to the site.
-- App Store: create the record (iOS + macOS), upload, submit; Play: create the app, App content, closed test with 12 testers for 14 days, then production. Add store badges to mkpdf.pages.dev and koussa.net only once live.
+- App Store: wait for Apple's review (iOS + Mac). Play: closed test review, then 12 testers x 14 days (~2 Jan), then apply for production. Add store badges to mkpdf.pages.dev and koussa.net only once live. After this PR merges, point mk-analyst's store-publish.yml mkpdf job back to main.
 
 ## Rules for every MK app (decided in the MK APPS project)
 
