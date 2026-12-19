@@ -5,7 +5,7 @@ import type { Page } from '@playwright/test';
 const scale = (page: Page) => page.evaluate(() => Number(getComputedStyle(document.querySelector('.pdfViewer')!).getPropertyValue('--scale-factor')));
 
 test.describe('F17 phone layout', () => {
-  test('F17-H1 tab bar opens pages, sign and tools; a page thumbnail jumps and closes the sheet @phone', async ({ page, errors }) => {
+  test('F17-H1 tab bar opens pages, sign and tools; a page thumbnail jumps and closes the sheet @phone @phone-only', async ({ page, errors }) => {
     await openDoc(page, 'report.pdf', 3);
     const tabs = page.getByRole('navigation', { name: 'Tools' });
     await tabs.getByRole('button', { name: 'Pages', exact: true }).click();
@@ -21,7 +21,7 @@ test.describe('F17 phone layout', () => {
     await expect(page.locator('.panel')).toBeHidden();
   });
 
-  test('F17-H2 two-finger pinch zooms in, double tap goes back to the page width @phone', async ({ page, errors }) => {
+  test('F17-H2 two-finger pinch zooms in, double tap goes back to the page width @phone @phone-only', async ({ page, errors }) => {
     await openDoc(page, 'report.pdf', 3);
     const before = await scale(page);
     const cdp = await page.context().newCDPSession(page);
@@ -38,7 +38,7 @@ test.describe('F17 phone layout', () => {
     await expect.poll(() => scale(page)).toBeCloseTo(before, 2);
   });
 
-  test('F17-H3 markup tray: select text, Apply highlights it @phone', async ({ page, errors }) => {
+  test('F17-H3 markup tray: select text, Apply highlights it @phone @phone-only', async ({ page, errors }) => {
     await openDoc(page, 'report.pdf', 3);
     await page.getByRole('button', { name: 'Markup', exact: true }).click();
     await page.locator('.ptray').getByTitle('Highlight', { exact: true }).click();

@@ -161,6 +161,15 @@ export function ToolHint() {
 /** Page counter over the page; tapping it jumps to a page. */
 export function PagePill() {
   const d = active.value!;
+  // Full strength while the pages move, faded 2.5 s after they stop.
+  const [idle, setIdle] = useState(false);
+  useEffect(() => {
+    let timer = 0;
+    const wake = () => { setIdle(false); clearTimeout(timer); timer = window.setTimeout(() => setIdle(true), 2500); };
+    wake();
+    document.addEventListener('scroll', wake, true);
+    return () => { clearTimeout(timer); document.removeEventListener('scroll', wake, true); };
+  }, []);
   const n = d.js?.numPages ?? 0;
   if (!n) return null;
   const jump = async () => {
@@ -170,7 +179,7 @@ export function PagePill() {
   };
   const zoom = (f: number) => window.dispatchEvent(new CustomEvent('mk-zoom', { detail: f }));
   return (
-    <div class="ppill glass">
+    <div class={`ppill glass ${idle ? 'idle' : ''}`}>
       <button class="icon-btn" title="Zoom out" onClick={() => zoom(1 / 1.25)}><Icon name="zoomout" size={16} /></button>
       <button class="ppill-page" title="Go to page" onClick={jump}>{pageIndex.value + 1} / {n}</button>
       <button class="icon-btn" title="Zoom in" onClick={() => zoom(1.25)}><Icon name="zoomin" size={16} /></button>
