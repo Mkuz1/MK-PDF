@@ -2,6 +2,7 @@
 import { PDFDocument } from 'pdf-lib';
 import { platform } from './platform';
 import {
+  narrowView, showSidebar,
   active, busy, choose, dialog, docs, editObject, newDocument, tool, openDocument, organizing, pageIndex, prompt, readMode, selectedAnnot, showSaved, showToast, task,
 } from './store';
 import * as ops from '../pdf/ops';
@@ -348,7 +349,10 @@ export async function shareActive() {
 }
 
 export function closeOrganize() { organizing.value = false; }
-export function goTo(i: number) { pageIndex.value = i; window.dispatchEvent(new CustomEvent('mkpdf-goto', { detail: i })); }
+export function goTo(i: number) {
+  // On a phone the pages sheet covers the page: jumping closes it.
+  if (narrowView.peek()) showSidebar.value = false;
+  pageIndex.value = i; window.dispatchEvent(new CustomEvent('mkpdf-goto', { detail: i })); }
 export { docs };
 
 // MARK: features matching the Mac app

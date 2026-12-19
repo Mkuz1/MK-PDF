@@ -146,7 +146,7 @@ function SearchList() {
 export function Sidebar({ doc }: { doc: DocModel }) {
   const m = sidebarMode.value;
   return (
-    <aside class="sidebar glass">
+    <aside class="mk-sidebar glass">
       <div class="segmented">
         {([['thumbs', 'grid', 'Pages'], ['outline', 'bookmark', 'Bookmarks'], ['comments', 'comment', 'Comments'], ['search', 'search', 'Search']] as const).map(([k, icon, name]) => (
           <button key={k} class={m === k ? 'on' : ''} title={name} aria-pressed={m === k} onClick={() => (sidebarMode.value = k)}><Icon name={icon} size={16} /></button>

@@ -36,7 +36,7 @@ test.describe('F03 view and navigate', () => {
     const box = page.getByPlaceholder('Search');
     await expect(box).toBeFocused();
     await box.fill('SECRET-123');
-    await expect(page.locator('.sidebar')).toContainText('SECRET-123');
+    await expect(page.locator('.mk-sidebar')).toContainText('SECRET-123');
   });
 
   test('F03-E2 search with emoji and no match shows nothing, no error', async ({ page, errors }) => {
