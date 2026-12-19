@@ -1,12 +1,13 @@
 name: Deploy website
 
 # Deploys the website to Cloudflare Pages (project "mkpdf", https://mkpdf.pages.dev)
-# on every push to main that changes the site, or when run by hand from the Actions tab.
+# on every push to main that changes the site or the app, or when run by hand from the Actions tab.
+# The web app is built from cross/ and served at https://mkpdf.pages.dev/app/.
 # Needs two repository secrets: CLOUDFLARE_API_TOKEN (with "Cloudflare Pages: Edit") and CLOUDFLARE_ACCOUNT_ID.
 on:
   push:
     branches: [main]
-    paths: ['docs/**', '.github/workflows/pages.yml']
+    paths: ['docs/**', 'cross/src/**', 'cross/public/**', 'cross/index.html', 'cross/package*.json', 'VERSION', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 concurrency:
@@ -18,6 +19,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: cross/package-lock.json
+      - name: Build the web app into docs/app
+        working-directory: cross
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          rm -rf ../docs/app && cp -r dist ../docs/app
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:

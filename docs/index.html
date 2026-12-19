@@ -363,6 +363,7 @@ section{padding:var(--spacing-900) 0}
 
 /* Downloads */
 .dl-meta{display:flex;flex-wrap:wrap;gap:var(--spacing-75) var(--spacing-300);color:var(--text-secondary)}
+.dl-web{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--spacing-100);margin:var(--spacing-300) 0 0;text-align:center}
 .dl-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--spacing-200)}
 @media (max-width:1000px){.dl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.dl-grid{grid-template-columns:1fr}}
@@ -722,6 +723,7 @@ footer{padding:var(--spacing-800) 0 var(--spacing-500);color:var(--text-secondar
           </div>
         </article>
       </div>
+      <p class="dl-web caption-1 reveal"><svg class="i"><use href="#i-devices"/></svg>Nothing to install? <a class="btn btn-secondary button-sm" href="/app/">Open MK PDF in your browser</a> Your files stay on your device.</p>
     </div>
   </section>
 

@@ -20,3 +20,4 @@ build-appstore/
 .build-appstore/
 cross/public/licenses.txt
 cross/build/appx/
+docs/app/
