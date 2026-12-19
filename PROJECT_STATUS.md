@@ -40,6 +40,7 @@ View, edit (real text and images, including scans), sign, organize and convert P
 
 ## Open items
 
+- Apple notice on build 336 (ITMS-90725, warning only): built with the iOS 26.5 SDK (Xcode 26.6, newest on GitHub's macos-26 runner). From April 2027 uploads need the iOS 27 SDK (Xcode 27). Before then, move mk-analyst `store-publish` (and `release.yml`) to a runner image with Xcode 27 and rebuild.
 - Merge the Microsoft Store link PRs (MK-PDF, MK-APPS), then check mkpdf.pages.dev and koussa.net.
 - `ci.yml` (runs on every push to main) had one existing failing app test on 2026-11-26, unrelated to the site.
 - App Store iPhone/iPad: build a new iOS build (same 1.3.17, higher build number) with the new layout and icon, record the demo on a real iPhone (shot list in `store/appstore/review-reply.md`), add the new build to the submission, then send the reply and Notes. Store screenshots and the Play/App Store listing icon still show the old icon and toolbar: retake (`store/appstore/raw/shots-mobile.cjs`, `tools/store_screens.py`) before or with the next submission. Mac: wait for Apple's review (the next Mac build will carry the new icon).
