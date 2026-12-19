@@ -8,7 +8,7 @@ View, edit (real text and images, including scans), sign, organize and convert P
 
 | | |
 |---|---|
-| Version | **1.3.17** (2026-11-18: store editions, draft recovery, About and licences, privacy policy) |
+| Version | **1.3.18** in the repo (2026-12-19: phone layout, pinch zoom, new icon; first out on the Microsoft Store). App Store and Play builds of the same code are 1.3.17 (iOS 336, Mac 338, Play 1061) |
 | Platforms | Mac (native SwiftUI), Windows (Electron, installer + portable), Android (Capacitor APK), iPhone/iPad (unsigned IPA, sideload) |
 | Downloads | GitHub releases in this repo (`v1.3.17`), built by `release.yml` on a `v*` tag |
 | Website | **https://mkpdf.pages.dev** (`docs/`, auto-deploys via `pages.yml` to Pages project `mkpdf`) |
@@ -17,6 +17,7 @@ View, edit (real text and images, including scans), sign, organize and convert P
 | In-app updates | Every copy checks GitHub Releases at launch, hourly and on focus |
 
 ## Recent changes
+- 2026-12-19: **Publishing the new layout and icon** (Mohamad: publish to Apple, Google Play and the Microsoft Store, and update the Mac). iPhone/iPad 1.3.17 (336) **resubmitted, WAITING_FOR_REVIEW** (listing, new screenshots, Notes with the 2.1 answers). Mac 1.3.17 (338, new icon) built and swapped in for 332 (mk-analyst `appstore.py` gained `replaceSameVersion` and `minBuild`). Play bundle 1.3.17 (1061) from this branch. VERSION bumped to **1.3.18** because the Microsoft Store needs a higher package version than 1.3.17.0; Windows Store 1.3.18 built and sent for certification by `windows-store.yml` (`[store-submit]`).
 - 2026-12-19: **Store screenshots retaken** with the new phone layout and icon (App Store iPhone/iPad/Mac, Play phone/tablet, feature graphic; `shots-mobile.cjs` opens tools with the All tools tab). App Store Notes field now holds all seven Guideline 2.1 answers and the new demo video (Mohamad's iCloud album `0d8aio7vWow2-z4uu17IrH5-Q`); Play release notes describe the new layout. Mohamad tested TestFlight build 336 and asked to publish to Apple and Google Play.
 - 2026-12-19: **TestFlight build of the new phone layout** (Mohamad wants to test it first): mk-analyst `store-publish` (branch `claude/project-thread-eehve9`) gained `mkpdfRef` in `run.json` (MK-PDF branch to build, default `main`); run 36 builds iPhone/iPad 1.3.17 (336) from `claude/eager-fermat-x9a9sf` and uploads it. Not submitted for review. Internal group "MK PDF team" gets every build. Set `mkpdfRef` back to `main` (or drop it) after this branch merges.
 - 2026-12-19: **Apple asked for more information** on the iPhone/iPad 1.3.17 (316) submission (Guideline 2.1, Information Needed: a screen recording on a real device from launch, plus purpose, access, external services, regions, regulated content and IAP). Reply and new Notes text are in `store/appstore/review-reply.md` (`reviewNotes` in `metadata.json` updated); demo video: Mohamad's iCloud shared album. Answer: no accounts, no UGC, no IAP, no network or third-party services (PDFKit and Apple Translation only).
