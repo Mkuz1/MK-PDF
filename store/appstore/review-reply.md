@@ -13,7 +13,7 @@ Send it with the new build that has the phone navigation and the new icon. The v
 Hello, and thank you for the review.
 
 **1. Screen recording.** A recording made on a physical iPhone running the latest iOS, starting from app launch:
-https://photos.icloud.com/shared/album/04dmcBUDce6TMjZGzKFtxmfmQ
+https://photos.icloud.com/shared/album/0d8aio7vWow2-z4uu17IrH5-Q
 
 It shows the typical flow: opening a PDF from Files, editing a paragraph, highlighting text, drawing, signing, organizing pages and saving.
 The app has no account registration, login or account deletion, no user-generated content shared with other users (so there is nothing to report or block), and no paid content.
@@ -39,7 +39,7 @@ MK Apps
 ## Notes field (App Review Information > Notes)
 
 MK PDF is a PDF editor. No account, no sign-in and no network: everything happens on the device.
-Screen recording on a physical iPhone, from launch: https://photos.icloud.com/shared/album/04dmcBUDce6TMjZGzKFtxmfmQ
+Screen recording on a physical iPhone, from launch: https://photos.icloud.com/shared/album/0d8aio7vWow2-z4uu17IrH5-Q
 To try it: tap Open on the home screen and pick any PDF from Files. Tap Edit in the bottom bar, tap a paragraph, change the text and tap Done, then tap Save at the top. The bottom bar has Pages, Edit, Markup (highlight, draw, shapes), Sign and Tools (all other tools). Pinch or double-tap to zoom.
 No In-App Purchases, no ads, no tracking, no third-party services, no user accounts and no user-generated content shared with others. Password protection uses Apple's PDFKit; translation uses Apple's Translation framework.
 

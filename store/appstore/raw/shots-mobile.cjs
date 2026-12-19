@@ -24,7 +24,7 @@ const size = kind === 'tablet' ? { width: 1032, height: 1376, scale: 2 } : { wid
   await p.locator('.page canvas').first().waitFor();
   await shot('doc');
   const tools = async (tab) => {
-    if (!(await p.locator('.panel-tab:visible').count())) await p.getByTitle(kind === 'phone' ? 'Tools' : 'All tools').first().click().catch(() => p.getByRole('button', { name: 'Tools' }).click());
+    if (!(await p.locator('.panel-tab:visible').count())) await p.getByRole('button', { name: 'All tools' }).first().click();
     await p.waitForTimeout(600);
     await p.locator('.panel-tab', { hasText: tab }).first().click();
   };
