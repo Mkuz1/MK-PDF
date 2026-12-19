@@ -1,6 +1,6 @@
 # MK PDF: project status
 
-_Source of truth for this app's claude.ai chat. As of 2026-12-18._
+_Source of truth for this app's claude.ai chat. As of 2026-12-19._
 
 View, edit (real text and images, including scans), sign, organize and convert PDFs.
 
@@ -17,6 +17,9 @@ View, edit (real text and images, including scans), sign, organize and convert P
 | In-app updates | Every copy checks GitHub Releases at launch, hourly and on focus |
 
 ## Recent changes
+- 2026-12-19: **Apple asked for more information** on the iPhone/iPad 1.3.17 (316) submission (Guideline 2.1, Information Needed: a screen recording on a real device from launch, plus purpose, access, external services, regions, regulated content and IAP). Reply and new Notes text are in `store/appstore/review-reply.md` (`reviewNotes` in `metadata.json` updated); demo video: Mohamad's iCloud shared album. Answer: no accounts, no UGC, no IAP, no network or third-party services (PDFKit and Apple Translation only).
+- 2026-12-19: **Phone layout rebuilt** (Mohamad: phone navigation was useless, no pinch to zoom). At 860 px or narrower with a document open: a slim top bar (Home, document name with a menu for open documents, share, save a copy, search, bookmarks, comments, organize, read mode, open, close; Undo, Redo, Reading view, Save) and a labelled bottom tab bar (Pages, Edit, Markup, Sign, Tools) replace the tab strip, the icon toolbar and the floating Tools button. Markup opens a tray (highlight, underline, strike, draw, note, text, shapes, eraser, colours, line width); an armed tool shows a hint with Done (and Apply for highlight/underline/strike, since touch selection ends after the finger lifts); a page pill with zoom buttons and tap-to-jump; sheets close when a tool is armed or a page is picked. **Zoom**: two-finger pinch (live preview, sharp on release, point under the fingers stays put), double tap (2x / back to page width), Ctrl + wheel or trackpad pinch on computers; the web view's own zoom is off (viewport `user-scalable=no`, `touch-action: pan-x pan-y`). Edit mode no longer blocks scrolling on touch screens (tap edits, drag scrolls). Fixed: overlay crash at high zoom (pdf.js detail-view render events have no viewport) and pdf.js's own `.sidebar` CSS overriding ours (our class is now `mk-sidebar`). New e2e `f17-phone.spec.ts` (tab bar, pinch + double tap, markup Apply). Desktop layout unchanged. e2e here: phone 7/7, desktop 111/113 (F01-E2 and F10-H3 fail the same on main in this container: emoji file name and OCR).
+- 2026-12-19: **New app icon** (Mohamad's design: red-to-orange ribbon infinity with a pencil on a navy plate), rebuilt full-bleed so each platform applies its own mask: `cross/public/icon*.png` (Windows/Electron, Store tiles, store screenshots, Home tab), Android launcher, round and adaptive layers + splash, iOS AppIcon, iOS launch screen (it still had Capacitor's placeholder logo), Mac `mac/AppIcon-1024.png` (macOS grid, rounded + shadow; `build_app.sh` uses it, `scripts/make_icon.swift` removed), Play `store/play/icon-512.png`, website icons + favicon, share image now `docs/og-2.jpg` (old `og.jpg` removed).
 - 2026-12-19: **Google Play closed test sent for review**: App content done (privacy policy, ads no, data safety no data collected, target audience 13+, content rating via IARC questionnaire, all "No", Mohamad accepted IARC terms), category Productivity, release 1.3.17 (1052) on Alpha sent to Google.
 - 2026-12-18: **Mac App Store build fix** (Apple marked the macOS 1.3.17 submission "Invalid Binary" right after it was submitted; the iPhone/iPad build is fine and in review). The SwiftPM-built bundle had no Xcode toolchain keys (DTXcode, DTSDKName, DTPlatformBuild, BuildMachineOSBuild…) and no privacy manifest. `build_app.sh` now writes those keys from the installed Xcode/SDK and copies `mac/PrivacyInfo.xcprivacy` (UserDefaults CA92.1, file timestamps C617.1/3B52.1, no tracking, no data collected); CI builds the MAS bundle and checks both. New Mac build resubmitted.
 
@@ -38,7 +41,8 @@ View, edit (real text and images, including scans), sign, organize and convert P
 
 - Merge the Microsoft Store link PRs (MK-PDF, MK-APPS), then check mkpdf.pages.dev and koussa.net.
 - `ci.yml` (runs on every push to main) had one existing failing app test on 2026-11-26, unrelated to the site.
-- App Store: wait for Apple's review (iOS + Mac). Play: closed test review, then 12 testers x 14 days (~2 Jan), then apply for production. Add store badges to mkpdf.pages.dev and koussa.net only once live. After this PR merges, point mk-analyst's store-publish.yml mkpdf job back to main.
+- App Store iPhone/iPad: build a new iOS build (same 1.3.17, higher build number) with the new layout and icon, record the demo on a real iPhone (shot list in `store/appstore/review-reply.md`), add the new build to the submission, then send the reply and Notes. Store screenshots and the Play/App Store listing icon still show the old icon and toolbar: retake (`store/appstore/raw/shots-mobile.cjs`, `tools/store_screens.py`) before or with the next submission. Mac: wait for Apple's review (the next Mac build will carry the new icon).
+- App Store (Mac): wait for Apple's review. Play: closed test review, then 12 testers x 14 days (~2 Jan), then apply for production. Add store badges to mkpdf.pages.dev and koussa.net only once live. After this PR merges, point mk-analyst's store-publish.yml mkpdf job back to main.
 
 ## Rules for every MK app (decided in the MK APPS project)
 

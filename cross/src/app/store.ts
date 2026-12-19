@@ -43,6 +43,11 @@ export const showSidebar = signal(window.innerWidth > 900);
 export const showPanel = signal(window.innerWidth > 1100);
 // On phones and narrow windows the sidebar and the tools sheet overlay the page, so only one shows at a time.
 const narrow = () => window.innerWidth <= 860;
+/** True on phones and narrow windows: the app switches to the phone layout (top bar, bottom tab bar). */
+export const narrowView = signal(narrow());
+window.addEventListener('resize', () => { if (narrowView.peek() !== narrow()) narrowView.value = narrow(); });
+/** The phone's markup tray (highlight, draw, shapes, colours) above the bottom tab bar. */
+export const tray = signal(false);
 effect(() => { if (showPanel.value && narrow()) showSidebar.value = false; });
 effect(() => { if (showSidebar.value && narrow()) showPanel.value = false; });
 export const sidebarMode = signal<'thumbs' | 'outline' | 'comments' | 'search'>('thumbs');
@@ -67,6 +72,13 @@ export const color = signal<[number, number, number]>([1, 0.84, 0.1]);
 export const lineWidth = signal(2);
 export const fontSize = signal(14);
 export const placing = signal<{ png: Uint8Array; kind: string; w: number; h: number } | null>(null);
+// On a phone, arming a tool or picking a signature to place closes the sheet so the page is in view.
+effect(() => {
+  const t = tool.value, pl = placing.value;
+  if (!narrowView.peek() || (t === 'select' && !pl)) return;
+  if (t === 'editContent' && showPanel.peek() && panel.peek() === 'edit') return;
+  showPanel.value = false; showSidebar.value = false; tray.value = tray.peek() && t !== 'stamp' && t !== 'editContent';
+});
 
 export const selectedAnnot = signal<AnnotInfo | null>(null);
 export const editObject = signal<{ page: number; object: GraphicObject } | null>(null);

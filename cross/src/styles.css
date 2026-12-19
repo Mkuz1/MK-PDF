@@ -142,7 +142,7 @@ h1, h2, h3, h4 { margin: 0; }
 .mk-size { font-variant-numeric: tabular-nums; font-size: 12px; min-width: 30px; text-align: center; }
 
 /* Sidebar */
-.sidebar { width: 200px; flex-shrink: 0; display: flex; flex-direction: column; padding: 8px; gap: 8px; min-height: 0; }
+.mk-sidebar { width: 200px; flex-shrink: 0; display: flex; flex-direction: column; padding: 8px; gap: 8px; min-height: 0; }
 .segmented { display: flex; gap: 2px; padding: 3px; border-radius: 11px; background: rgba(120, 115, 140, 0.14); }
 .segmented button { flex: 1; border: 0; background: none; border-radius: 8px; padding: 5px 8px; display: grid; place-items: center; }
 .segmented button.on { background: var(--glass-strong); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
@@ -267,7 +267,7 @@ progress { width: 220px; accent-color: var(--accent); }
 
 /* Phones and narrow windows */
 @media (max-width: 860px) {
-  .sidebar { position: absolute; left: 10px; top: 0; bottom: 10px; z-index: 40; }
+  .mk-sidebar { position: absolute; left: 10px; top: 0; bottom: 10px; z-index: 40; }
   .panel { position: absolute; right: 0; left: 0; bottom: 0; top: 35%; width: auto; z-index: 50; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
   .work { position: relative; }
   .hide-narrow { display: none !important; }
@@ -290,9 +290,7 @@ html[data-platform='ios'] .app { padding-left: env(safe-area-inset-left); paddin
 /* The bottom sheet sits over the page; a stronger fill keeps its text readable where the live blur can't reach
    the page canvases behind it. */
 @media (max-width: 860px) { .panel-grabber { display: block; } .panel { top: 30%; background: var(--sheet); } }
-.fab { display: none; position: absolute; right: 14px; bottom: 14px; z-index: 45; border-radius: 999px; padding: 12px 18px; }
 @media (max-width: 860px) {
-  .fab { display: inline-flex; }
   /* Undo, Redo and Save stay on screen; the quick tools scroll sideways between them and the page number. */
   .toolbar .group.tools { flex: 1 1 auto; min-width: 0; }
   .toolbar .grow { display: none; }
@@ -313,7 +311,7 @@ html[data-platform='android'] .panel, html[data-platform='android'] .sheet { bac
 /* Right-to-left two-page spreads: the first page of each pair on the right. */
 .viewer-container.rtl-spreads .pdfViewer .spread { display: inline-flex !important; flex-direction: row-reverse; justify-content: center; }
 /* Read mode: only the pages, full screen. */
-.app.reading .toolbar, .app.reading .sidebar, .app.reading .panel, .app.reading .tabs, .app.reading .update, .app.reading .fab { display: none !important; }
+.app.reading .toolbar, .app.reading .mk-sidebar, .app.reading .panel, .app.reading .tabs, .app.reading .update, .app.reading .ptop, .app.reading .pbottom, .app.reading .ppill { display: none !important; }
 .exit-reading { position: fixed; top: 12px; right: 12px; z-index: 50; }
 
 /* Bookmarks with rename/delete; form field list. */
@@ -356,3 +354,57 @@ textarea.translation { width: 100%; min-height: 50vh; resize: vertical; font: in
 
 .crash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px; text-align: center; }
 .crash h1 { font-size: 20px; } .crash p { max-width: 34em; }
+
+/* Zoom is the app's own (pinch, double tap): the browser only scrolls. */
+.viewer-container { touch-action: pan-x pan-y; }
+/* On a touch screen a finger on a paragraph or image in edit mode still scrolls the page; a tap edits. */
+@media (pointer: coarse) { .mk-block, .mk-obj:not(.selected) { touch-action: pan-x pan-y; } }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Phone layout: top bar, page, then the tool hint, markup tray and tab bar at the bottom. */
+.app.phone .workspace { padding: 0; gap: 0; }
+.app.phone .work { margin: 0; }
+.app.phone .stage { border-radius: 0; background: rgba(120, 115, 140, 0.1); }
+.icon-btn.big { width: 40px; height: 40px; border-radius: 12px; flex: none; }
+.ptop { position: relative; display: flex; align-items: center; gap: 0; padding: 4px 4px; margin: 0; border-radius: 0; border-width: 0 0 1px; z-index: 60; }
+html[data-platform='android'] .ptop, html[data-platform='ios'] .ptop { padding-top: max(4px, env(safe-area-inset-top)); }
+.ptitle { flex: 1; min-width: 0; border: 0; background: none; display: flex; flex-direction: column; align-items: flex-start; padding: 2px 6px; text-align: start; border-radius: 10px; }
+.ptitle-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; font-size: 15px; }
+.ptitle small { font-size: 11.5px; }
+.pmenu-scrim { position: fixed; inset: 0; z-index: 79; }
+.pmenu { position: absolute; top: calc(100% + 4px); right: 6px; z-index: 80; width: min(280px, calc(100vw - 12px)); max-height: 70vh; overflow-y: auto;
+  display: flex; flex-direction: column; padding: 6px; background: var(--sheet); }
+.pmenu button[role='menuitem'] { display: flex; align-items: center; gap: 12px; border: 0; background: none; padding: 12px 10px; border-radius: 10px; text-align: start; font-size: 15px; min-width: 0; }
+.pmenu button[role='menuitem']:active { background: rgba(225, 48, 108, 0.12); }
+.pmenu hr { border: 0; border-top: 1px solid var(--glass-edge); margin: 4px 6px; width: auto; }
+.pmenu-head { color: var(--muted); padding: 6px 10px 2px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+.pmenu-doc { display: flex; align-items: center; }
+.pmenu-doc button[role='menuitem'] { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
+.pmenu-doc.on button[role='menuitem'] { color: var(--accent); font-weight: 600; }
+.pbottom { position: relative; z-index: 60; display: flex; flex-direction: column; gap: 6px; padding: 6px 8px max(6px, env(safe-area-inset-bottom)); }
+.ptabs { display: grid; grid-template-columns: repeat(5, 1fr); padding: 2px; background: var(--sheet); }
+.ptab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 52px; border: 0; background: none; border-radius: 12px; font-size: 11.5px; font-weight: 500; color: var(--muted); }
+.ptab.on { color: var(--accent); background: rgba(225, 48, 108, 0.1); }
+.ptray { display: flex; flex-direction: column; gap: 6px; padding: 6px; background: var(--sheet); }
+.ptray-tools { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.ptool { flex: none; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 58px; min-height: 52px; padding: 6px 4px; border: 0; background: none; border-radius: 12px; font-size: 11px; }
+.ptool.on { color: var(--accent); background: rgba(225, 48, 108, 0.14); }
+.ptray-style { display: flex; align-items: center; gap: 10px; padding: 2px 6px 4px; }
+.ptray-style .swatch { width: 28px; height: 28px; flex: none; }
+.ptray-width { flex: 1; min-width: 60px; display: flex; }
+.ptray-width input { width: 100%; accent-color: var(--accent); }
+.phint { display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 12px; background: var(--sheet); }
+.phint-text { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+.phint-text small { color: var(--muted); font-size: 12px; }
+.phint .glass-btn.small { padding: 8px 12px; font-size: 13px; min-height: 36px; flex: none; }
+.ppill { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 35; display: flex; align-items: center; gap: 0; padding: 2px; border-radius: 999px; }
+.ppill .icon-btn { border-radius: 999px; width: 36px; height: 36px; }
+.ppill-page { border: 0; background: none; min-width: 64px; padding: 6px 8px; font-variant-numeric: tabular-nums; font-weight: 600; }
+.psheet-scrim { position: absolute; inset: 0; z-index: 39; background: rgba(20, 14, 30, 0.22); }
+/* The pages, bookmarks, comments and search sheet rises from the bottom like the tools sheet. */
+.app.phone .mk-sidebar { left: 0; right: 0; top: 22%; bottom: 0; width: auto; border-radius: var(--radius) var(--radius) 0 0; background: var(--sheet); z-index: 50; }
+.app.phone .panel { top: 22%; }
+.app.phone .thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); align-content: start; }
+.app.phone .segmented button { padding: 9px 8px; }
+.app.phone ~ .toast, .app.phone .toast { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+html[data-platform] .app.phone .workspace { padding-bottom: 0; }

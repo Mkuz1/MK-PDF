@@ -1,6 +1,6 @@
 import { useEffect } from 'preact/hooks';
 import {
-  active, activeId, busy, closeDocument, readingView, dialog, docs, openDocument, organizing, pageIndex, panel, readMode, saveActive, scale, showPanel,
+  active, activeId, busy, closeDocument, narrowView, placing, readingView, tray, dialog, docs, openDocument, organizing, pageIndex, panel, readMode, saveActive, scale, showPanel,
   showSidebar, showToast, sidebarMode, toast, tool, TOOL_INFO, Tool,
 } from '../app/store';
 import * as actions from '../app/actions';
@@ -15,6 +15,7 @@ import { Dialogs } from './Dialogs';
 import { UpdateBanner, checkForUpdates } from './Update';
 import { Icon } from './icons';
 import { ReadingView } from './ReadingView';
+import { MarkupTray, PagePill, PhoneTabBar, PhoneTopBar, ToolHint } from './Phone';
 
 function Tabs() {
   return (
@@ -149,30 +150,36 @@ export function App() {
       if (readingView.value) { readingView.value = false; return true; }
       if (readMode.value) { exitReadMode(); return true; }
       if (narrow && showPanel.value) { showPanel.value = false; return true; }
+      if (tray.value) { tray.value = false; return true; }
       if (narrow && showSidebar.value) { showSidebar.value = false; return true; }
       if (organizing.value) { organizing.value = false; return true; }
-      if (tool.value !== 'select') { tool.value = 'select'; return true; }
+      if (tool.value !== 'select') { tool.value = 'select'; placing.value = null; return true; }
       return false;
     });
     return () => { window.removeEventListener('keydown', key); window.removeEventListener('drop', drop); window.removeEventListener('dragover', over); };
   }, []);
 
+  const phone = narrowView.value && !!d;
   return (
-    <div class={`app ${readMode.value ? 'reading' : ''}`}>
+    <div class={`app ${readMode.value ? 'reading' : ''} ${phone ? 'phone' : ''}`}>
       <div class="backdrop" />
       {readMode.value && <button class="exit-reading glass-btn" onClick={exitReadMode}>Exit read mode</button>}
-      <Tabs />
+      {!phone && <Tabs />}
       <UpdateBanner />
       {!d && <Home />}
       {d && (
         <div class="workspace">
-          <Toolbar />
+          {phone ? <PhoneTopBar /> : <Toolbar />}
           <div class="work">
             {showSidebar.value && !organizing.value && <Sidebar doc={d} />}
-            <main class="stage">{organizing.value ? <Organize doc={d} /> : <Viewer key={d.id} doc={d} />}</main>
+            <main class="stage">
+              {organizing.value ? <Organize doc={d} /> : <Viewer key={d.id} doc={d} />}
+              {phone && !organizing.value && <PagePill />}
+            </main>
             {showPanel.value && <ToolsPanel />}
-            {!showPanel.value && <button class="fab glass-btn prominent" onClick={() => (showPanel.value = true)}><Icon name="panel" />Tools</button>}
+            {phone && (showPanel.value || showSidebar.value) && <div class="psheet-scrim" onClick={() => { showPanel.value = false; showSidebar.value = false; }} />}
           </div>
+          {phone && <div class="pbottom"><ToolHint /><MarkupTray /><PhoneTabBar /></div>}
         </div>
       )}
       {d && readingView.value && <ReadingView key={d.id} doc={d} />}

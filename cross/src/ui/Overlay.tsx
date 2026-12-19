@@ -89,8 +89,15 @@ export function PageOverlay({ doc, page, viewport }: { doc: DocModel; page: numb
     return () => window.removeEventListener('keydown', key);
   }, [page]);
 
+  // A second finger starts a pinch zoom: whatever the first finger began is dropped.
+  const cancel = () => { setDrag(null); setInk(null); setMoving(null); };
+  useEffect(() => {
+    window.addEventListener('mk-pinch-start', cancel);
+    return () => window.removeEventListener('mk-pinch-start', cancel);
+  }, []);
+
   const onDown = async (e: PointerEvent) => {
-    if (e.button !== 0) return;
+    if (e.button !== 0 || !e.isPrimary) return;
     const p = toPdf(e);
     const c = color.value;
     if (DRAG_TOOLS.has(t)) { layer.current!.setPointerCapture(e.pointerId); setDrag({ a: p, b: p }); return; }
@@ -124,6 +131,7 @@ export function PageOverlay({ doc, page, viewport }: { doc: DocModel; page: numb
   };
 
   const onMove = (e: PointerEvent) => {
+    if (!e.isPrimary) return;
     if (drag) setDrag({ a: drag.a, b: toPdf(e) });
     else if (ink) setInk([...ink, toPdf(e)]);
     else if (moving) {
@@ -136,7 +144,8 @@ export function PageOverlay({ doc, page, viewport }: { doc: DocModel; page: numb
     }
   };
 
-  const onUp = async () => {
+  const onUp = async (e: PointerEvent) => {
+    if (!e.isPrimary) return;
     if (drag) {
       const r = rectOf(drag.a, drag.b);
       const tiny = r.w < 4 && r.h < 4;
@@ -256,7 +265,7 @@ export function PageOverlay({ doc, page, viewport }: { doc: DocModel; page: numb
 
   return (
     <div ref={layer} class={`mk-layer tool-${t}`} style={{ pointerEvents: pointer ? 'auto' : 'none' }}
-      onPointerDown={onDown as never} onPointerMove={onMove as never} onPointerUp={onUp as never}>
+      onPointerDown={onDown as never} onPointerMove={onMove as never} onPointerUp={onUp as never} onPointerCancel={cancel}>
       {(t === 'select' || t === 'eraser') && comments.map((a) => (
         <div key={a.index} class={`mk-hit ${sel?.index === a.index ? 'selected' : ''}`} style={previewRect(a.rect)} title={a.contents || a.subtype}
           onPointerDown={(e) => {
