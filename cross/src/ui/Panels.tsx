@@ -338,7 +338,7 @@ function OcrPanel() {
       <p class="hint">Recognize text in scanned pages so you can search, select and copy it. Works offline.</p>
       <label>Pages <select value={String(all)} onChange={(e) => setAll((e.target as HTMLSelectElement).value === 'true')}><option value="true">All pages</option><option value="false">Current page</option></select></label>
       <label>Language <select value={lang} onChange={(e) => setLang((e.target as HTMLSelectElement).value)}>
-        <option value="eng+ara">English + Arabic</option><option value="eng">English</option><option value="ara">Arabic</option>
+        <option value="eng+ara">English + Arabic</option><option value="eng+fra">English + French</option><option value="eng+ara+fra">English, Arabic + French</option><option value="eng">English</option><option value="ara">Arabic</option><option value="fra">French</option>
       </select></label>
       <label class="check"><input type="checkbox" checked={skip} onChange={(e) => setSkip((e.target as HTMLInputElement).checked)} /> Skip pages that already have text</label>
       <label class="check"><input type="checkbox" checked={clean} onChange={(e) => setClean((e.target as HTMLInputElement).checked)} /> Straighten and clean up scans first</label>
